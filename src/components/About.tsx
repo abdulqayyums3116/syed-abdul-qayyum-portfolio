@@ -19,22 +19,24 @@ const About = () => {
             
             <div className="space-y-4 sm:space-y-5 text-sm xs:text-base sm:text-lg text-muted-foreground">
               <p>
-                I am a results-driven <span className="text-primary font-semibold">Full Stack Developer</span>,
-                <span className="text-accent font-semibold"> AI Automation Specialist</span>, and
-                <span className="text-primary font-semibold"> UI/UX Designer</span> with over 2 years of
+                I am a results-driven <span className="text-primary font-semibold">Team Lead</span>,
+                <span className="text-accent font-semibold"> Full Stack Developer</span>, and
+                <span className="text-primary font-semibold"> AI Automation Engineer</span> with over 4 years of
                 professional experience building scalable, responsive web applications using
                 <span className="text-primary font-semibold"> React.js</span>,
-                <span className="text-primary font-semibold"> Next.js</span>, and
-                <span className="text-accent font-semibold"> TypeScript</span>, with backend development in
+                <span className="text-primary font-semibold"> Next.js</span>,
+                <span className="text-accent font-semibold"> TypeScript</span>, and
+                <span className="text-accent font-semibold"> Java</span>, with backend development in
                 <span className="text-accent font-semibold"> Django</span> and
                 <span className="text-accent font-semibold"> FastAPI</span>.
               </p>
 
               <p>
-                Currently at <span className="text-primary font-semibold">CodeSquad.LLC</span>, I develop and
-                maintain full-stack applications end to end — from database design in
-                <span className="text-accent font-semibold"> PostgreSQL</span> to deployment — while designing
-                and deploying intelligent automation workflows with
+                Currently leading a cross-functional team of 6 at <span className="text-primary font-semibold">CodeSquad.ai</span>,
+                I manage <span className="text-accent font-semibold">4 client-facing projects</span> and the company's
+                content operations while staying hands-on — developing full-stack applications end to end from
+                <span className="text-accent font-semibold"> PostgreSQL</span> database design to deployment, and
+                designing intelligent automation workflows with
                 <span className="text-primary font-semibold"> n8n</span> and
                 <span className="text-primary font-semibold"> Make.com</span> to streamline business processes
                 and improve operational efficiency.
@@ -61,11 +63,12 @@ const About = () => {
               </p>
 
               <p>
-                I've also taught a 2-month <span className="text-primary font-semibold">AI Automation</span> course
-                and contributed to <span className="text-accent font-semibold">AI model training</span> through video
-                annotation. With a
+                I've also taught a 2-month <span className="text-primary font-semibold">AI Automation</span> course,
+                built scalable <span className="text-accent font-semibold">Java</span> applications for
+                <span className="text-accent font-semibold"> LLM training</span> at Turing, and contributed to
+                <span className="text-accent font-semibold"> AI model training</span> through video annotation. With a
                 <span className="text-primary font-semibold"> BSc in Information Engineering Technology (3.42 GPA)</span>,
-                I combine technical depth, design thinking, and automation expertise to deliver meaningful digital products.
+                I combine technical depth, team leadership, and automation expertise to deliver meaningful digital products.
               </p>
 
               <p className="text-accent font-medium">
@@ -106,7 +109,7 @@ const About = () => {
                 className="absolute -top-2 -right-2 xs:-top-3 xs:-right-3 sm:-top-4 sm:-right-4 glass p-2 xs:p-3 sm:p-4 rounded-lg"
               >
                 <div className="text-center">
-                  <div className="text-lg xs:text-xl sm:text-2xl font-bold text-primary">2+</div>
+                  <div className="text-lg xs:text-xl sm:text-2xl font-bold text-primary">4+</div>
                   <div className="text-xs sm:text-sm text-muted-foreground">Years</div>
                 </div>
               </motion.div>
@@ -140,6 +143,12 @@ const About = () => {
           <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
             {[
               {
+                icon: Users,
+                title: 'Team Leadership',
+                description: 'Leading a cross-functional team of 6, managing client projects, code reviews, and mentoring.',
+                color: '#6366F1'
+              },
+              {
                 icon: Code,
                 title: 'Full Stack Development',
                 description: 'Building modern applications with React.js, Next.js, TypeScript, Django, and FastAPI.',
@@ -172,7 +181,7 @@ const About = () => {
               {
                 icon: Users,
                 title: 'Project Management',
-                description: 'Coordinating teams, assigning tasks, and ensuring timely project delivery.',
+                description: 'Owning requirements, timelines, and client communication across multiple projects end to end.',
                 color: '#10B981'
               },
               {

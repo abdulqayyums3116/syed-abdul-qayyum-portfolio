@@ -83,13 +83,13 @@ const Resume = () => {
             {
               icon: FileText,
               title: 'Professional Experience',
-              description: '2+ years in full-stack development, UI/UX, and automation',
+              description: '4+ years in full-stack development, team leadership, and AI automation',
               color: '#61DAFB'
             },
             {
               icon: FileText,
               title: 'Technical Skills',
-              description: 'React.js, Next.js, TypeScript, Django, FastAPI, n8n, and Make.com',
+              description: 'React.js, Next.js, TypeScript, Java, Django, FastAPI, n8n, and Make.com',
               color: '#10B981'
             },
             {

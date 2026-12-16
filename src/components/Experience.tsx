@@ -30,7 +30,7 @@ const Experience = () => {
             <span className="hero-text">Professional Experience</span>
           </h2>
           <p className="text-xs xs:text-sm sm:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto px-2">
-            My journey through various roles in frontend development, project management, and AI integration
+            My journey through various roles in full-stack development, team leadership, and AI automation
           </p>
         </motion.div>
 

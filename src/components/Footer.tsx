@@ -77,7 +77,7 @@ const Footer = () => {
               </div>
               <div className="min-w-0">
                 <h3 className="text-base sm:text-lg lg:text-xl font-bold text-foreground truncate">Syed Abdul Qayyum</h3>
-                <p className="text-xs sm:text-sm text-muted-foreground">Junior Full Stack Developer & AI Automation Enthusiast</p>
+                <p className="text-xs sm:text-sm text-muted-foreground">Team Lead | Full Stack Developer & AI Automation Engineer</p>
               </div>
             </div>
 
@@ -173,7 +173,7 @@ const Footer = () => {
               viewport={{ once: true }}
               className="text-muted-foreground text-xs sm:text-sm text-center sm:text-left"
             >
-              <span>© 2025 Syed Abdul Qayyum — All Rights Reserved.</span>
+              <span>© 2026 Syed Abdul Qayyum — All Rights Reserved.</span>
             </motion.div>
 
             {/* Back to Top */}

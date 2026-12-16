@@ -1,11 +1,18 @@
 export interface Skill {
   name: string;
   level: number; // 1-100
-  category: 'frontend' | 'backend' | 'ai' | 'design' | 'marketing' | 'tools';
+  category: 'leadership' | 'frontend' | 'backend' | 'ai' | 'design' | 'marketing' | 'tools';
   icon?: string;
 }
 
 export const skills: Skill[] = [
+  // Leadership (resume sequence)
+  { name: 'Team Leadership', level: 88, category: 'leadership', icon: '🧭' },
+  { name: 'Project Management', level: 86, category: 'leadership', icon: '📋' },
+  { name: 'Client Communication', level: 88, category: 'leadership', icon: '🤝' },
+  { name: 'Mentoring', level: 85, category: 'leadership', icon: '🎓' },
+  { name: 'Content Management', level: 84, category: 'leadership', icon: '🗓️' },
+
   // Frontend (resume sequence)
   { name: 'React.js', level: 90, category: 'frontend', icon: '⚛️' },
   { name: 'Next.js', level: 82, category: 'frontend', icon: '▲' },
@@ -20,6 +27,7 @@ export const skills: Skill[] = [
   { name: 'CSS3', level: 92, category: 'frontend', icon: '🎨' },
 
   // Backend (resume sequence)
+  { name: 'Java', level: 80, category: 'backend', icon: '☕' },
   { name: 'Django', level: 80, category: 'backend', icon: '🐍' },
   { name: 'FastAPI', level: 80, category: 'backend', icon: '⚡' },
   { name: 'NestJS', level: 75, category: 'backend', icon: '🪺' },
@@ -35,9 +43,12 @@ export const skills: Skill[] = [
   { name: 'Make.com', level: 86, category: 'ai', icon: '🛠️' },
   { name: 'Prompt Engineering', level: 82, category: 'ai', icon: '💬' },
   { name: 'LLM Integration', level: 80, category: 'ai', icon: '🤖' },
+  { name: 'AI Model Training', level: 82, category: 'ai', icon: '🧪' },
   { name: 'AI Data Annotation', level: 85, category: 'ai', icon: '🏷️' },
+  { name: 'Machine Learning', level: 80, category: 'ai', icon: '📈' },
+  { name: 'Deep Learning', level: 76, category: 'ai', icon: '🧠' },
   { name: 'Generative AI', level: 82, category: 'ai', icon: '✨' },
-  { name: 'AI-Assisted Development', level: 86, category: 'ai', icon: '🧠' },
+  { name: 'AI-Assisted Development', level: 86, category: 'ai', icon: '🤖' },
   { name: 'Marketing Automation', level: 88, category: 'ai', icon: '⚙️' },
   { name: 'CRM Workflow Automation', level: 85, category: 'ai', icon: '🗂️' },
 
@@ -68,6 +79,8 @@ export const skills: Skill[] = [
   { name: 'Vercel', level: 84, category: 'tools', icon: '▲' },
   { name: 'Netlify', level: 88, category: 'tools', icon: '🌐' },
   { name: 'pgAdmin', level: 76, category: 'tools', icon: '🐘' },
+  { name: 'Software Testing', level: 82, category: 'tools', icon: '🧪' },
+  { name: 'Quality Assurance (QA)', level: 82, category: 'tools', icon: '✅' },
 ];
 
 export const getSkillsByCategory = (category: string) => {

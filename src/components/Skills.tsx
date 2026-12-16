@@ -1,9 +1,16 @@
 import { motion } from 'framer-motion';
-import { Code, Server, Bot, Palette, TrendingUp, Wrench } from 'lucide-react';
+import { Code, Server, Bot, Palette, TrendingUp, Wrench, Users } from 'lucide-react';
 import { skills, getSkillsByCategory } from '@/data/skills';
 
 const Skills = () => {
   const categories = [
+    {
+      id: 'leadership',
+      title: 'Leadership',
+      icon: Users,
+      color: '#6366F1',
+      description: 'Leading teams, projects, and client delivery'
+    },
     {
       id: 'frontend',
       title: 'Frontend',

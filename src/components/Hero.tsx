@@ -69,7 +69,7 @@ const Hero = () => {
                   <div className="w-full h-full rounded-full overflow-hidden bg-[radial-gradient(circle_at_50%_28%,hsl(220_26%_15%),hsl(220_26%_6%))]">
                     <img
                       src="/profile-hero.png"
-                      alt="Syed Abdul Qayyum - Full Stack Developer, AI Automation Enthusiast & UI/UX Designer"
+                      alt="Syed Abdul Qayyum - Team Lead, Full Stack Developer & AI Automation Engineer"
                       className="w-full h-full object-cover object-top drop-shadow-2xl"
                     />
                   </div>
@@ -101,7 +101,7 @@ const Hero = () => {
               transition={{ delay: 0.4 }}
               className="text-sm xs:text-base sm:text-lg lg:text-xl font-semibold text-accent mb-4 sm:mb-6 leading-relaxed px-2 sm:px-0"
             >
-              Full Stack Developer | AI Automation & Digital Marketing Engineer | UI/UX Designer | Turning Figma Designs into Scalable Next.js & React.js Apps | Automating Workflows & Digital Growth with n8n, Make.com & SEO
+              Team Lead | Full Stack Developer | AI Automation Engineer | Leading a Cross-Functional Team of 6 | Building Scalable Next.js, React.js & Java Apps | Automating Workflows & Digital Growth with n8n, Make.com & SEO
             </motion.h2>
 
             <motion.p
@@ -110,10 +110,10 @@ const Hero = () => {
               transition={{ delay: 0.5 }}
               className="text-xs xs:text-sm sm:text-base lg:text-lg text-muted-foreground mb-6 sm:mb-8 max-w-2xl mx-auto lg:mx-0 px-2 sm:px-0"
             >
-              Full Stack Developer, AI Automation Specialist & UI/UX Designer with
-              2+ years building scalable React.js, Next.js & TypeScript apps —
-              automating workflows with n8n & Make.com and driving digital growth
-              through SEO, Google Ads & a customized CRM.
+              Team Lead, Full Stack Developer & AI Automation Engineer with
+              4+ years building scalable React.js, Next.js, TypeScript & Java apps —
+              leading a cross-functional team of 6, automating workflows with n8n &
+              Make.com and driving digital growth through SEO, Google Ads & a custom CRM.
             </motion.p>
 
             {/* Call to Action Buttons */}
