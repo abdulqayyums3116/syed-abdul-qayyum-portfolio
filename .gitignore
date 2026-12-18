@@ -25,3 +25,17 @@ dist-ssr
 
 # Oversized source video kept local (not used by the site)
 /public/projects/Energybits Automation Make.com.mp4
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+
+# Local env files (never commit keys)
+.env
+.env*.local
+
+# Original, uncompressed videos (compressed copies live in public/media)
+/media-originals/
