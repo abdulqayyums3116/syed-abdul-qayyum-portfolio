@@ -216,57 +216,46 @@
   -webkit-mask-repeat: no-repeat;
 }
 
-/* ---- Service ecosystem (home) ---- */
-@keyframes eco-dash { to { stroke-dashoffset: -7; } }
-.eco-flow { animation: eco-dash 1.6s linear infinite; }
-/* The active service (data-on) lights its link, node and tab; the others stay quiet. */
-.eco-link .eco-line { opacity: 0.18; transition: opacity 0.4s; }
-.eco-link[data-on] .eco-line { opacity: 1; }
-.eco-packet { opacity: 0; transition: opacity 0.3s; }
-.eco-link[data-on] .eco-packet { opacity: 1; }
-.eco-node { cursor: pointer; }
-.eco-node .eco-dot { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s; }
-.eco-node:hover .eco-dot { transform: scale(1.06); }
-.eco-node[data-on] .eco-dot { transform: scale(1.14); box-shadow: 0 0 0 5px #fff, 0 0 0 7px rgba(47, 91, 255, 0.3), 0 14px 30px -10px rgba(47, 91, 255, 0.6); }
-.eco-label { position: relative; z-index: 1; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, color 0.3s; }
-.eco-node[data-on] .eco-label { background: #0b1126; color: #fff; transform: translateY(6px); }
-.eco-tab[data-on] { background: #0b1126; color: #fff; box-shadow: none; }
-/* Agent core */
-@keyframes eco-spin { to { transform: rotate(360deg); } }
-@keyframes eco-halo { 0%, 100% { transform: scale(0.92); opacity: 0.9; } 50% { transform: scale(1.06); opacity: 0.45; } }
-@keyframes eco-think { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
-.eco-ring { animation: eco-spin 22s linear infinite; }
-.eco-ring-rev { animation-duration: 9s; animation-direction: reverse; }
-.eco-halo { animation: eco-halo 3.2s ease-in-out infinite; }
-.eco-think i { animation: eco-think 1.2s ease-in-out infinite; }
-.eco-think i:nth-child(2) { animation-delay: 0.15s; }
-.eco-think i:nth-child(3) { animation-delay: 0.3s; }
-/* Showcase cards share one grid cell; only the active one shows. Its progress line moves the showcase on. */
-.eco-panel { transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s; }
-.eco-panel:not([data-on]) { visibility: hidden; opacity: 0; transform: translateY(10px); }
-@keyframes eco-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.eco-progress { transform: scaleX(0); }
-.eco-panel[data-on] .eco-progress { animation: eco-progress 4s linear forwards; }
-[data-eco]:hover .eco-progress, [data-eco]:has(:focus-visible) .eco-progress,
-html.js [data-reveal]:not(.is-in) .eco-progress { animation-play-state: paused; }
-.eco-bar { transform-origin: left; transform: scaleX(0); transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--d, 0ms)); }
-/* Counters and the ring fill in each time a card becomes active. */
+/* ---- Services bento (home) ---- */
+/* Numbers count up once their card scrolls into view (plain numbers where @property is not supported). */
 @property --n { syntax: '<integer>'; inherits: false; initial-value: 0; }
-.eco-count { counter-reset: n var(--n); }
-.eco-count::after { content: counter(n); }
-@keyframes eco-count { from { --n: 0; } }
-.eco-panel[data-on] .eco-count { animation: eco-count 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-@keyframes eco-gauge { from { stroke-dasharray: 0 100; } }
-.eco-panel[data-on] .eco-gauge { animation: eco-gauge 1s cubic-bezier(0.22, 1, 0.36, 1); }
-.eco-panel[data-on] .eco-bar { transform: scaleX(1); }
+.count-up { counter-reset: n var(--n); }
+.count-up::after { content: counter(n); }
+@keyframes count-up { from { --n: 0; } }
+html.js .is-in .count-up { animation: count-up 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
+/* Bars and chips grow in on reveal, staggered by --sd. */
+.svc-bar { transform-origin: left; transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) calc(0.25s + var(--sd, 0ms)); }
+.svc-col { transform-origin: bottom; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(0.25s + var(--sd, 0ms)); }
+.svc-chip { transition: opacity 0.5s ease calc(0.3s + var(--sd, 0ms)), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(0.3s + var(--sd, 0ms)); }
+html.js [data-reveal]:not(.is-in) .svc-bar { transform: scaleX(0); }
+html.js [data-reveal]:not(.is-in) .svc-col { transform: scaleY(0); }
+html.js [data-reveal]:not(.is-in) .svc-chip { opacity: 0; transform: translateY(6px) scale(0.96); }
+/* Automation: a lead comes in, gets a reply, lands in the CRM, then the follow-up track fills. */
+@keyframes svc-s1 { 0%, 2% { opacity: 0.35; transform: translateY(4px); } 8%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0.35; transform: none; } }
+@keyframes svc-s2 { 0%, 18% { opacity: 0.35; transform: translateY(4px); } 24%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0.35; transform: none; } }
+@keyframes svc-s3 { 0%, 34% { opacity: 0.35; transform: translateY(4px); } 40%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0.35; transform: none; } }
+@keyframes svc-track { 0%, 48% { transform: scaleX(0); } 80%, 88% { transform: scaleX(1); } 96%, 100% { transform: scaleX(0); } }
+@keyframes svc-day { 0%, 50% { background: #fff; color: #7b84a1; } 56%, 88% { background: #7c3aed; color: #fff; } 96%, 100% { background: #fff; color: #7b84a1; } }
+.svc-s1 { animation: svc-s1 7s ease infinite; }
+.svc-s2 { animation: svc-s2 7s ease infinite; }
+.svc-s3 { animation: svc-s3 7s ease infinite; }
+.svc-track { transform-origin: left; animation: svc-track 7s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.svc-day { animation: svc-day 7s ease infinite; }
+/* AI: a scan line passes over the CVs. */
+@keyframes svc-scan { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+.svc-scan { animation: svc-scan 3.2s ease-in-out infinite; }
+/* Growth: each square is one published article. */
+@keyframes svc-sq { 0%, 6% { background: #fff6e5; } 14%, 80% { background: #f59e0b; } 92%, 100% { background: #fff6e5; } }
+.svc-sq { animation: svc-sq 6s ease infinite; animation-delay: calc(var(--i) * 0.12s); }
+@keyframes svc-ping { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.6); opacity: 0; } }
+.svc-ping { animation: svc-ping 1.8s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .eco-flow, .eco-ring, .eco-halo, .eco-think i { animation: none !important; }
-  .eco-packet { display: none; }
-  .eco-panel[data-on] .eco-progress { animation: none; transform: scaleX(1); }
-  .eco-panel, .eco-bar { transition: none; }
-  .eco-panel[data-on] .eco-count, .eco-panel[data-on] .eco-gauge { animation: none; }
+  .svc-s1, .svc-s2, .svc-s3, .svc-track, .svc-day, .svc-scan, .svc-sq, .svc-ping { animation: none !important; }
+  .svc-scan, .svc-ping { display: none; }
+  .svc-sq { background: #f59e0b; }
+  .svc-bar, .svc-col, .svc-chip { transition: none; }
+  html.js .is-in .count-up { animation: none; }
 }
-
 
 /* ---- Capabilities bento (home) ---- */
 @keyframes cap-packet { 0% { left: 0; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
@@ -279,9 +268,6 @@ html.js [data-reveal]:not(.is-in) .eco-progress { animation-play-state: paused; 
 @keyframes cap-scan { 0%, 12% { left: 0; opacity: 1; } 48% { left: 100%; opacity: 1; } 49%, 78% { left: 100%; opacity: 0; } 79% { left: 0; opacity: 0; } 100% { left: 100%; opacity: 1; } }
 .cap-wipe { animation: cap-wipe 5s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
 .cap-scan { animation: cap-scan 5s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-.cap-venn circle { transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s; }
-html.js [data-reveal]:not(.is-in) .cap-venn-a { transform: translateX(-18px); }
-html.js [data-reveal]:not(.is-in) .cap-venn-b { transform: translateX(18px); }
 @media (prefers-reduced-motion: reduce) {
   .cap-packet, .cap-node, .cap-layer, .cap-wipe, .cap-scan { animation: none !important; }
   .cap-packet, .cap-scan { display: none; }

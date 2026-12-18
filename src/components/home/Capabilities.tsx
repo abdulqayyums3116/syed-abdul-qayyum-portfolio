@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import { ArrowUpRight, Bot, Code2, Database, Inbox, Layers, PenTool, Send, Server, Workflow, type LucideIcon } from 'lucide-react';
+import { Bot, Code2, Database, Inbox, Layers, PenTool, Send, Server, Workflow, type LucideIcon } from 'lucide-react';
 import { projects } from '@/content/projects';
 import { hubServices } from '@/content/services';
 import { Section, SectionHeader } from '@/components/ui/Section';
@@ -60,15 +59,12 @@ function PanelHead({ icon: Icon, grad, title, count, unit }: { icon: LucideIcon;
 
 /**
  * The three skills as a bento grid. Each panel has a small live picture of the work (a workflow passing data
- * along, a stack of layers, a wireframe turning into a finished screen) instead of a paragraph, and the fourth
- * panel shows how often automation and full stack work land on the same project.
+ * along, a stack of layers, a wireframe turning into a finished screen) instead of a paragraph.
  */
 export function Capabilities() {
   const auto = projects.filter((p) => uses(p, 'automation'));
   const web = projects.filter((p) => uses(p, 'web'));
   const design = projects.filter((p) => uses(p, 'design'));
-  const both = projects.filter((p) => uses(p, 'automation') && uses(p, 'web'));
-  const bothExamples = [...both].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))).slice(0, 3);
 
   const flow: { icon: LucideIcon; label: string }[] = [
     { icon: Inbox, label: 'New lead' },
@@ -82,7 +78,7 @@ export function Capabilities() {
       <SectionHeader id="capabilities" kicker="How I work" title="Three skills, often on the same project" center />
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Automation */}
-        <Reveal className="lg:col-span-7">
+        <Reveal className="lg:col-span-4">
           <div className="card flex h-full flex-col overflow-hidden p-6 sm:p-8">
             <PanelHead icon={Workflow} grad="from-violet to-fuchsia-500" title="AI automation" count={auto.length} unit="projects" />
             <p className="mt-3 text-slate">Leads, CRM updates, content and reports that run on their own.</p>
@@ -124,7 +120,7 @@ export function Capabilities() {
         </Reveal>
 
         {/* Full stack */}
-        <Reveal delay={90} className="lg:col-span-5">
+        <Reveal delay={90} className="lg:col-span-4">
           <div className="card flex h-full flex-col overflow-hidden p-6 sm:p-8">
             <PanelHead icon={Code2} grad="from-cobalt to-aqua" title="Full stack development" count={web.length} unit="projects" />
             <p className="mt-3 text-slate">Web apps, dashboards and APIs, from database to launch.</p>
@@ -152,7 +148,7 @@ export function Capabilities() {
         </Reveal>
 
         {/* Design */}
-        <Reveal delay={60} className="lg:col-span-5">
+        <Reveal delay={180} className="lg:col-span-4">
           <div className="card flex h-full flex-col overflow-hidden p-6 sm:p-8">
             <PanelHead icon={PenTool} grad="from-rose to-orange-400" title="UI/UX design" count={design.length} unit="products" />
             <p className="mt-3 text-slate">Wireframes and prototypes in Figma, built into real screens.</p>
@@ -185,42 +181,6 @@ export function Capabilities() {
           </div>
         </Reveal>
 
-        {/* Overlap */}
-        <Reveal delay={120} className="lg:col-span-7">
-          <div className="relative flex h-full flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-cobalt-wash via-paper to-violet-wash p-6 ring-1 ring-line sm:p-8">
-            <div className="grid flex-1 items-center gap-6 sm:grid-cols-[1fr_1.1fr]">
-              <svg viewBox="0 0 200 130" className="cap-venn mx-auto w-full max-w-[18rem]" role="img" aria-label={`${auto.length} automation projects and ${web.length} full stack projects, ${both.length} of them both`}>
-                <circle cx="78" cy="65" r="56" className="cap-venn-a" fill="rgba(124,58,237,0.16)" stroke="#7c3aed" strokeWidth="1.5" />
-                <circle cx="122" cy="65" r="56" className="cap-venn-b" fill="rgba(47,91,255,0.16)" stroke="#2f5bff" strokeWidth="1.5" />
-                <text x="48" y="62" textAnchor="middle" className="fill-violet font-display text-[20px] font-bold">{auto.length - both.length}</text>
-                <text x="48" y="78" textAnchor="middle" className="fill-slate text-[8px] font-semibold">automation</text>
-                <text x="100" y="64" textAnchor="middle" className="fill-ink font-display text-[26px] font-bold">{both.length}</text>
-                <text x="100" y="80" textAnchor="middle" className="fill-ink text-[8px] font-bold">both</text>
-                <text x="152" y="62" textAnchor="middle" className="fill-cobalt font-display text-[20px] font-bold">{web.length - both.length}</text>
-                <text x="152" y="78" textAnchor="middle" className="fill-slate text-[8px] font-semibold">full stack</text>
-              </svg>
-              <div>
-                <p className="font-display text-display-md font-bold leading-none">
-                  {both.length}
-                  <span className="text-xl text-slate"> of {projects.length}</span>
-                </p>
-                <p className="mt-2 font-semibold text-ink-soft">projects needed automation and full stack together.</p>
-              </div>
-            </div>
-            <div className="mt-6 flex flex-wrap items-center gap-2">
-              {bothExamples.map((p) => (
-                <Link
-                  key={p.slug}
-                  href={`/projects/${p.slug}`}
-                  className="inline-flex items-center gap-1 rounded-full bg-paper px-3 py-1 text-[0.8rem] font-semibold text-ink ring-1 ring-line transition-colors hover:ring-cobalt"
-                >
-                  {p.title}
-                  <ArrowUpRight className="h-3.5 w-3.5 text-slate" aria-hidden />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </Reveal>
       </div>
     </Section>
   );

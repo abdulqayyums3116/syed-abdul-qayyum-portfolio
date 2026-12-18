@@ -1,59 +1,40 @@
-import { projects } from '@/content/projects';
-import { serviceCounts } from '@/content/services';
+import { hubServices, type ServiceId } from '@/content/services';
 import { Reveal } from '@/components/ui/Reveal';
-import { EcosystemShowcase, type ShowcaseItem } from './EcosystemShowcase';
+import { ServiceCard } from './services/ServiceCard';
+
+/** Bento placement for each service on large screens (12 columns), in reading order. */
+const span: Record<ServiceId, string> = {
+  automation: 'lg:col-span-7',
+  ai: 'lg:col-span-5',
+  web: 'lg:col-span-5',
+  growth: 'lg:col-span-7',
+  design: 'lg:col-span-6',
+  leadership: 'lg:col-span-6',
+};
 
 /**
- * Services as one connected system: an AI agent core in the middle, six services around it, and a
- * showcase that presents one service at a time with its numbers and results.
- * The services are ranked by how many projects used them; every figure comes from the project write-ups.
+ * The six services as a bento grid. Each card leads with the result it produced for a client, shows a small
+ * live picture of the work and three more results. Every figure comes from the project write-ups or the resume.
  */
 export function ServiceEcosystem() {
-  const total = projects.length;
-  const items: ShowcaseItem[] = serviceCounts()
-    .sort((a, b) => (b.count ?? -1) - (a.count ?? -1))
-    .map((s) => {
-      // Breakdown: the most common service tags across the projects in this service.
-      const inService = projects.filter((p) => p.services.some((t) => s.tags.includes(t)));
-      const tally = new Map<string, number>();
-      inService.forEach((p) => p.services.forEach((t) => tally.set(t, (tally.get(t) ?? 0) + 1)));
-      const breakdown =
-        s.bars ??
-        [...tally.entries()]
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 5)
-          .map(([label, value]) => ({ label, value }));
-      return {
-      id: s.id,
-      title: s.title,
-      short: s.short,
-      count: s.count,
-      tiles: s.tiles,
-      breakdown,
-      breakdownLabel: s.barsLabel ?? 'What these projects included',
-      examples: s.examples
-        .map((slug) => projects.find((p) => p.slug === slug))
-        .filter((p): p is (typeof projects)[number] => Boolean(p))
-        .map((p) => ({ slug: p.slug, title: p.title })),
-      };
-    });
-
   return (
-    <div className="mt-24 sm:mt-28">
+    <div id="services" className="mt-24 scroll-mt-28 sm:mt-28">
       <Reveal className="max-w-3xl">
         <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-cobalt-wash px-3.5 py-1 text-sm font-semibold text-cobalt">
           <span className="h-1.5 w-1.5 rounded-full bg-cobalt" aria-hidden />
           What I do
         </p>
-        <h2 className="text-display-md font-bold">Services that work as one system</h2>
-        <p className="mt-4 text-lg text-slate">
-          An AI agent at the centre, six services around it, ranked by how many of my {total} projects used each one.
-        </p>
+        <h2 className="text-display-md font-bold">Services, and the results they brought</h2>
+        <p className="mt-4 text-lg text-slate">Six services that work together, each shown with what it delivered for real clients.</p>
       </Reveal>
 
-      <Reveal className="mt-12">
-        <EcosystemShowcase items={items} total={total} />
-      </Reveal>
+      <div className="mt-12 grid gap-5 lg:grid-cols-12">
+        {hubServices.map((s, i) => (
+          <Reveal key={s.id} delay={(i % 2) * 90} className={`min-w-0 ${span[s.id]}`}>
+            <ServiceCard service={s} />
+          </Reveal>
+        ))}
+      </div>
     </div>
   );
 }
