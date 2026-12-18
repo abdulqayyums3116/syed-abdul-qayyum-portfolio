@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   Bot,
   BrainCircuit,
-  CheckCircle2,
   Code2,
   PenTool,
   TrendingUp,
@@ -21,10 +20,10 @@ export interface ShowcaseItem {
   id: ServiceId;
   title: string;
   short: string;
-  blurb: string;
   count: number | null;
-  stat: { value: string; label: string };
-  results: string[];
+  tiles: { value: string; label: string }[];
+  breakdown: { label: string; value: number }[];
+  breakdownLabel: string;
   examples: { slug: string; title: string }[];
 }
 
@@ -182,66 +181,96 @@ export function EcosystemShowcase({ items, total }: { items: ShowcaseItem[]; tot
                   <span onAnimationEnd={next} className={`eco-progress block h-full origin-left bg-gradient-to-r ${L.bar}`} />
                 </span>
 
-                <div className="flex items-center gap-4">
-                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-white shadow-soft ${L.bg}`}>
-                    <L.icon className="h-6 w-6" aria-hidden />
+                <div className="flex items-center gap-3">
+                  <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-white shadow-soft ${L.bg}`}>
+                    <L.icon className="h-5 w-5" aria-hidden />
                   </span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate">
-                      Rank {i + 1} of {n}
-                    </p>
-                    <h3 className="font-display text-xl font-bold leading-tight text-ink sm:text-2xl">{s.title}</h3>
-                  </div>
+                  <h3 className="min-w-0 flex-1 font-display text-xl font-bold leading-tight text-ink sm:text-2xl">{s.title}</h3>
+                  <span className="shrink-0 rounded-full bg-mist px-3 py-1 font-display text-sm font-bold text-ink" title={`Rank ${i + 1} of ${n}`}>
+                    <span className="sr-only">Rank </span>#{i + 1}
+                  </span>
                 </div>
-                <p className="mt-4 text-slate">{s.blurb}</p>
 
-                <dl className="mt-6 grid grid-cols-2 gap-3">
-                  <div className={`rounded-2xl p-4 ${L.wash}`}>
-                    <dt className="sr-only">Headline result</dt>
-                    <dd>
-                      <span className={`block font-display text-2xl font-bold sm:text-3xl ${L.text}`}>{s.stat.value}</span>
-                      <span className="mt-1 block text-sm leading-snug text-ink-soft">{s.stat.label}</span>
-                    </dd>
+                <div className="mt-6 grid items-center gap-5 sm:grid-cols-[9.5rem_1fr]">
+                  {/* Share of projects */}
+                  <div className="relative mx-auto h-36 w-36 sm:h-[9.5rem] sm:w-[9.5rem]">
+                    <svg viewBox="0 0 36 36" aria-hidden className="h-full w-full -rotate-90">
+                      <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#eef2fc" strokeWidth="3.2" />
+                      <circle
+                        cx="18"
+                        cy="18"
+                        r="15.9155"
+                        fill="none"
+                        stroke={L.stroke}
+                        strokeWidth="3.2"
+                        strokeLinecap="round"
+                        strokeDasharray={`${pct} 100`}
+                        className="eco-gauge"
+                      />
+                    </svg>
+                    <div className="absolute inset-0 grid place-content-center text-center">
+                      <Count value={String(s.count ?? total)} className="font-display text-4xl font-bold leading-none text-ink" />
+                      <span className="mt-1 text-xs font-semibold leading-tight text-slate">
+                        {s.count !== null ? (
+                          <>
+                            of {total}
+                            <br />
+                            projects
+                          </>
+                        ) : (
+                          <>
+                            projects
+                            <br />
+                            delivered
+                          </>
+                        )}
+                      </span>
+                    </div>
                   </div>
-                  <div className="rounded-2xl bg-snow p-4 ring-1 ring-line/70">
-                    <dt className="sr-only">Share of projects</dt>
-                    <dd>
-                      {s.count !== null ? (
-                        <span className="block font-display text-2xl font-bold text-ink sm:text-3xl">
-                          {s.count}
-                          <span className="text-base font-semibold text-slate"> of {total}</span>
+
+                  {/* Headline figures */}
+                  <dl className="grid grid-cols-2 gap-2.5">
+                    {s.tiles.map((t) => (
+                      <div key={t.label} className="flex flex-col-reverse rounded-2xl bg-snow p-3 ring-1 ring-line/70 sm:p-3.5">
+                        <dt className="mt-0.5 text-[0.8rem] leading-snug text-slate">{t.label}</dt>
+                        <dd>
+                          <Count value={t.value} className={`font-display text-2xl font-bold leading-none ${L.text}`} />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+
+                {/* Breakdown */}
+                <div className="mt-6">
+                  <p className="text-sm font-semibold text-ink">{s.breakdownLabel}</p>
+                  <ul className="mt-3 space-y-2">
+                    {s.breakdown.map((b, k) => (
+                      <li key={b.label} className="grid grid-cols-[9.75rem_1fr_1.5rem] items-center gap-3 text-sm sm:grid-cols-[12rem_1fr_2rem]">
+                        <span className="truncate text-ink-soft" title={b.label}>
+                          {b.label}
                         </span>
-                      ) : (
-                        <span className="block font-display text-2xl font-bold text-ink sm:text-3xl">Lead</span>
-                      )}
-                      <span className="mt-1 block text-sm leading-snug text-ink-soft">
-                        {s.count !== null ? 'projects used this service' : 'on every client project'}
-                      </span>
-                      <span className="mt-3 block h-1.5 overflow-hidden rounded-full bg-mist">
-                        <span className={`eco-bar block h-full rounded-full bg-gradient-to-r ${L.bar}`} style={{ width: `${pct}%` }} />
-                      </span>
-                    </dd>
-                  </div>
-                </dl>
-
-                <ul className="mt-6 space-y-3">
-                  {s.results.map((r) => (
-                    <li key={r} className="flex gap-3 text-[0.95rem] leading-snug text-ink-soft">
-                      <CheckCircle2 className={`mt-0.5 h-5 w-5 shrink-0 ${L.text}`} aria-hidden />
-                      {r}
-                    </li>
-                  ))}
-                </ul>
+                        <span className="h-2 overflow-hidden rounded-full bg-mist">
+                          <span
+                            className={`eco-bar block h-full rounded-full bg-gradient-to-r ${L.bar}`}
+                            style={{ width: `${(b.value / maxOf(s.breakdown)) * 100}%`, '--d': `${k * 90}ms` } as React.CSSProperties}
+                          />
+                        </span>
+                        <span className="text-right font-display font-bold text-ink">{b.value}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
                 {s.examples.length > 0 && (
-                  <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-line pt-5">
-                    <span className="mr-1 text-sm font-semibold text-slate">See it in</span>
+                  <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-line pt-4">
+                    <span className="mr-1 text-[0.8rem] font-semibold text-slate">See it in</span>
                     {s.examples.map((e) => (
                       <Link
                         key={e.slug}
                         href={`/projects/${e.slug}`}
                         className={cn(
-                          'inline-flex items-center gap-1 rounded-full bg-snow px-3 py-1.5 text-sm font-semibold text-ink ring-1 ring-line transition-colors hover:ring-cobalt',
+                          'inline-flex items-center gap-1 rounded-full bg-snow px-3 py-1 text-[0.8rem] font-semibold text-ink ring-1 ring-line transition-colors hover:ring-cobalt',
                         )}
                       >
                         {e.title}
@@ -256,5 +285,23 @@ export function EcosystemShowcase({ items, total }: { items: ShowcaseItem[]; tot
         </div>
       </div>
     </div>
+  );
+}
+
+const maxOf = (rows: { value: number }[]) => Math.max(1, ...rows.map((r) => r.value));
+
+/** A figure whose number counts up when its card becomes active (CSS only; plain text without support). */
+function Count({ value, className }: { value: string; className?: string }) {
+  const m = value.match(/^(\D*)(\d+)(.*)$/);
+  if (!m) return <span className={className}>{value}</span>;
+  return (
+    <span className={className}>
+      <span className="sr-only">{value}</span>
+      <span aria-hidden>
+        {m[1]}
+        <span className="eco-count" style={{ '--n': m[2] } as React.CSSProperties} />
+        {m[3]}
+      </span>
+    </span>
   );
 }

@@ -18,6 +18,12 @@ export interface HubService {
   examples: string[];
   /** One line on what the service covers. */
   blurb: string;
+  /** Four small metric tiles for the showcase. Every value comes from a project write-up or the resume. */
+  tiles: { value: string; label: string }[];
+  /** For services not measured by project tags: bars to show instead of the tag breakdown. */
+  bars?: { label: string; value: number }[];
+  /** Caption for those bars. */
+  barsLabel?: string;
 }
 
 /** The six services shown in the home page ecosystem. Outcomes come from projects.ts and the resume. */
@@ -37,6 +43,7 @@ export const hubServices: HubService[] = [
       'Excel records update themselves, started and stopped from one React control panel.',
     ],
     examples: ['harmony-med-spa-automation', 'jobvizion-recruitment-dashboard', 'modern-law-automation'],
+    tiles: [{ value: '3 sec', label: 'first reply to new leads' }, { value: '14', label: 'day nurture, fully automatic' }, { value: '21', label: 'articles posted by pipeline' }, { value: '0', label: 'manual entries per enquiry' }],
   },
   {
     id: 'web',
@@ -53,6 +60,7 @@ export const hubServices: HubService[] = [
       'A therapy platform where patients follow exercises and therapists track progress and billing.',
     ],
     examples: ['concordia-college-management-system', 'tristate-auto-crm', 'energybits'],
+    tiles: [{ value: '7', label: 'user roles, one live system' }, { value: '8', label: 'data sources, one dashboard' }, { value: '3', label: 'staff roles in a dealer CRM' }, { value: '2', label: 'platforms, web and mobile' }],
   },
   {
     id: 'growth',
@@ -69,6 +77,7 @@ export const hubServices: HubService[] = [
       'Marketing analytics collected and reported automatically for three clients.',
     ],
     examples: ['harmony-med-spa', 'energybits', 'modern-law-automation'],
+    tiles: [{ value: '21', label: 'SEO, AEO, GEO articles' }, { value: '4', label: 'AI assistants tracked' }, { value: '7', label: 'projects with SEO work' }, { value: '3', label: 'clients with auto reports' }],
   },
   {
     id: 'ai',
@@ -85,6 +94,7 @@ export const hubServices: HubService[] = [
       'Candidates get live eligibility scores and skill-match percentages on TalentFlow.',
     ],
     examples: ['jobvizion-recruitment-dashboard', 'email-whatsapp-assistant', 'energybits-automation'],
+    tiles: [{ value: 'Top 5', label: 'candidates ranked from CVs' }, { value: '1', label: 'AI draft per new email' }, { value: '4', label: 'AI assistants monitored' }, { value: '2', label: 'hiring tools with AI scoring' }],
   },
   {
     id: 'design',
@@ -101,6 +111,7 @@ export const hubServices: HubService[] = [
       'A website design that explains a technical product and leads visitors to enquire.',
     ],
     examples: ['meade-rewards-app-design', 'kenetics-design-system', 'student-loan-app-design'],
+    tiles: [{ value: '4', label: 'products designed' }, { value: '2', label: 'design systems' }, { value: '2', label: 'mobile app designs' }, { value: '1', label: 'website design' }],
   },
   {
     id: 'leadership',
@@ -117,6 +128,15 @@ export const hubServices: HubService[] = [
       'Built Java applications with global remote teams to support LLM training at Turing.',
     ],
     examples: [],
+    tiles: [{ value: '4+', label: 'years building and leading' }, { value: '9', label: 'months as team lead' }, { value: '2', label: 'month course taught' }, { value: '3', label: 'companies worked with' }],
+    barsLabel: 'Months in each role',
+    bars: [
+      { label: 'Full stack and automation engineer', value: 24 },
+      { label: 'Team lead', value: 9 },
+      { label: 'LLM Java developer', value: 4 },
+      { label: 'AI automation instructor', value: 3 },
+      { label: 'AI video annotation', value: 3 },
+    ],
   },
 ];
 

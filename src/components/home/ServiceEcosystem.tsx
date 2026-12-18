@@ -12,19 +12,31 @@ export function ServiceEcosystem() {
   const total = projects.length;
   const items: ShowcaseItem[] = serviceCounts()
     .sort((a, b) => (b.count ?? -1) - (a.count ?? -1))
-    .map((s) => ({
+    .map((s) => {
+      // Breakdown: the most common service tags across the projects in this service.
+      const inService = projects.filter((p) => p.services.some((t) => s.tags.includes(t)));
+      const tally = new Map<string, number>();
+      inService.forEach((p) => p.services.forEach((t) => tally.set(t, (tally.get(t) ?? 0) + 1)));
+      const breakdown =
+        s.bars ??
+        [...tally.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 5)
+          .map(([label, value]) => ({ label, value }));
+      return {
       id: s.id,
       title: s.title,
       short: s.short,
-      blurb: s.blurb,
       count: s.count,
-      stat: s.stat,
-      results: s.results,
+      tiles: s.tiles,
+      breakdown,
+      breakdownLabel: s.barsLabel ?? 'What these projects included',
       examples: s.examples
         .map((slug) => projects.find((p) => p.slug === slug))
         .filter((p): p is (typeof projects)[number] => Boolean(p))
         .map((p) => ({ slug: p.slug, title: p.title })),
-    }));
+      };
+    });
 
   return (
     <div className="mt-24 sm:mt-28">
@@ -35,9 +47,7 @@ export function ServiceEcosystem() {
         </p>
         <h2 className="text-display-md font-bold">Services that work as one system</h2>
         <p className="mt-4 text-lg text-slate">
-          An AI agent sits at the centre and connects the work: the website brings people in, automation follows up, AI reads
-          and writes, and SEO, AEO and GEO keep new customers coming. Services are ranked by how many of my {total} projects used
-          them.
+          An AI agent at the centre, six services around it, ranked by how many of my {total} projects used each one.
         </p>
       </Reveal>
 
