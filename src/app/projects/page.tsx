@@ -1,58 +1,88 @@
 import Link from 'next/link';
-import type { ProjectCategory } from '@/types/content';
-import { categoryLabels, getProjectsByCategory, projects } from '@/content/projects';
+import { categoryIntros, categoryLabels, categoryOrder, getProjectsByCategory, projects } from '@/content/projects';
+import { categoryStyle } from '@/lib/categories';
 import { pageMetadata } from '@/lib/seo';
+import { cn } from '@/lib/cn';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ContactBand } from '@/components/layout/ContactBand';
-import { Section, SectionHeader } from '@/components/ui/Section';
+import { Reveal } from '@/components/ui/Reveal';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 
 export const metadata = pageMetadata({
-  title: 'Work',
+  title: 'Projects',
   path: '/projects',
-  description: 'Case studies from Syed Abdul Qayyum: AI automations, full stack web apps and UI/UX design for clients in healthcare, e-commerce, education, law and automotive.',
+  description:
+    'Projects by Syed Abdul Qayyum: full stack web apps, Make.com and n8n AI automation, and UI/UX design for clients in law, healthcare, education, automotive and e-commerce.',
 });
-
-const order: { category: ProjectCategory; intro: string }[] = [
-  { category: 'automation', intro: 'n8n and Make.com workflows, AI content engines and the dashboards around them.' },
-  { category: 'web', intro: 'Role-based web apps, CRMs and client websites, from database to deployment.' },
-  { category: 'design', intro: 'Product and website designs, prototyped in Figma.' },
-];
 
 export default function ProjectsPage() {
   return (
     <>
       <PageHeader
-        title="Work"
-        intro={`${projects.length} projects across automation, full stack development and design. Open any one for what I built, the stack, and a walkthrough.`}
+        kicker={`${projects.length} projects`}
+        title={
+          <>
+            Work that runs <span className="text-gradient">real businesses</span>
+          </>
+        }
+        intro="Full stack apps, Make.com and n8n automation, and UI/UX design. Videos play as you scroll. Open any project for what I built, the stack and a walkthrough."
       >
-        <nav aria-label="Project groups" className="mt-8">
-          <ul className="flex flex-wrap gap-2">
-            {order.map(({ category }) => (
-              <li key={category}>
-                <Link
-                  href={`#${category}`}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-[0.92rem] font-medium ring-1 ring-inset ring-line hover:ring-ink/30"
-                >
-                  {categoryLabels[category]}
-                  <span className="text-slate">{getProjectsByCategory(category).length}</span>
-                </Link>
-              </li>
-            ))}
+        <nav aria-label="Project groups" className="mt-10">
+          <ul className="flex flex-wrap gap-2.5">
+            {categoryOrder.map((category) => {
+              const { icon: Icon, dot } = categoryStyle[category];
+              return (
+                <li key={category}>
+                  <Link
+                    href={`#${category}`}
+                    className="group inline-flex min-h-11 items-center gap-2.5 rounded-full bg-paper py-1.5 pl-2 pr-4 text-[0.92rem] font-semibold text-ink shadow-soft ring-1 ring-line transition-all hover:-translate-y-0.5 hover:shadow-lift"
+                  >
+                    <span className={cn('grid h-7 w-7 place-items-center rounded-full text-white', dot)}>
+                      <Icon className="h-3.5 w-3.5" aria-hidden />
+                    </span>
+                    {categoryLabels[category]}
+                    <span className="rounded-full bg-mist px-2 text-xs text-slate">{getProjectsByCategory(category).length}</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       </PageHeader>
 
-      {order.map(({ category, intro }, i) => (
-        <Section key={category} id={category} tone={i % 2 === 1 ? 'mist' : 'paper'} labelledBy={`${category}-title`} className="scroll-mt-16">
-          <SectionHeader id={`${category}-title`} title={categoryLabels[category]} intro={intro} />
-          <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-            {getProjectsByCategory(category).map((p, idx) => (
-              <ProjectCard key={p.slug} project={p} priority={i === 0 && idx < 3} />
-            ))}
-          </div>
-        </Section>
-      ))}
+      {categoryOrder.map((category, ci) => {
+        const { icon: Icon, grad } = categoryStyle[category];
+        const list = getProjectsByCategory(category);
+        return (
+          <section
+            key={category}
+            id={category}
+            aria-labelledby={`${category}-title`}
+            className={cn('scroll-mt-24 py-16 sm:py-20', ci % 2 === 1 && 'bg-gradient-to-b from-mist/70 to-snow')}
+          >
+            <div className="container">
+              <Reveal className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-center">
+                <span className={cn('grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-soft', grad)}>
+                  <Icon className="h-7 w-7" aria-hidden />
+                </span>
+                <div>
+                  <h2 id={`${category}-title`} className="text-display-md font-bold">
+                    {categoryLabels[category]} <span className="text-slate-soft">({list.length})</span>
+                  </h2>
+                  <p className="mt-1.5 max-w-2xl text-slate">{categoryIntros[category]}</p>
+                </div>
+              </Reveal>
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {list.map((p, idx) => (
+                  <Reveal key={p.slug} delay={(idx % 3) * 90}>
+                    <ProjectCard project={p} priority={ci === 0 && idx < 3} />
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })}
 
       <ContactBand />
     </>

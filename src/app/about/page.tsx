@@ -18,13 +18,22 @@ export const metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <>
-      <section aria-labelledby="about-title" className="border-b border-line">
-        <div className="container grid gap-12 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1fr_24rem] lg:gap-16">
+      <section aria-labelledby="about-title" className="relative overflow-hidden">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -left-32 -top-48 h-[28rem] w-[28rem] rounded-full bg-cobalt/20 blur-[100px] animate-drift" />
+          <div className="absolute right-[-8rem] top-40 h-[26rem] w-[26rem] rounded-full bg-violet/20 blur-[100px] animate-drift [animation-delay:-7s]" />
+          <div className="dot-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_70%)]" />
+        </div>
+        <div className="container grid items-center gap-14 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1fr_26rem] lg:gap-20">
           <div>
-            <h1 id="about-title" className="text-display-lg font-semibold">
+            <p className="rise mb-5 inline-flex items-center gap-2 rounded-full bg-paper/90 px-3.5 py-1.5 text-sm font-semibold text-cobalt shadow-soft ring-1 ring-line">
+              <span className="h-1.5 w-1.5 rounded-full bg-cobalt animate-pulse-ring" aria-hidden />
               About me
+            </p>
+            <h1 id="about-title" className="rise text-display-xl font-bold" style={{ '--d': '80ms' } as React.CSSProperties}>
+              Hi, I&apos;m <span className="text-gradient">Abdul Qayyum</span>
             </h1>
-            <div className="mt-8 max-w-prose space-y-5 text-[1.08rem]">
+            <div className="rise mt-8 max-w-prose space-y-5 text-[1.08rem] text-ink-soft" style={{ '--d': '160ms' } as React.CSSProperties}>
               <p>
                 I&apos;m {site.name}, a team lead, full stack developer and AI automation engineer at {site.company} in Lahore. I
                 lead a cross-functional team of 6 and manage four client projects at a time, and I still write code every week.
@@ -43,7 +52,9 @@ export default function AboutPage() {
               <p>I have a BSc in Information Engineering Technology from Superior University (GPA 3.42).</p>
             </div>
           </div>
-          <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-3xl bg-mist ring-1 ring-line lg:mt-4">
+          <div className="rise relative mx-auto w-full max-w-sm" style={{ '--d': '200ms' } as React.CSSProperties}>
+          <div aria-hidden className="absolute -inset-2 rotate-[3deg] sm:-inset-4 sm:rotate-[4deg] rounded-[2.5rem] bg-brand" />
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2rem] bg-mist shadow-lift ring-4 ring-white">
             <Image
               src={office}
               alt={`${site.name} at work`}
@@ -54,16 +65,17 @@ export default function AboutPage() {
               className="object-cover"
             />
           </div>
+          </div>
         </div>
       </section>
 
-      <Section labelledBy="skills">
-        <SectionHeader id="skills" title="Skills and tools" intro="What I use day to day, grouped the way my resume groups them." />
+      <Section tone="mist" labelledBy="skills">
+        <SectionHeader id="skills" kicker="Skills" title="Skills and tools" intro="What I use day to day, grouped the way my resume groups them." />
         <SkillGroups groups={skillGroups} />
       </Section>
 
-      <Section tone="mist" labelledBy="recognition">
-        <SectionHeader id="recognition" title="Recognition and activities" intro="Select a certificate to see it full size." />
+      <Section labelledBy="recognition">
+        <SectionHeader id="recognition" kicker="Recognition" title="Certificates and activities" intro="Select a certificate to see it full size." />
         <RecognitionGallery items={recognition} />
       </Section>
 

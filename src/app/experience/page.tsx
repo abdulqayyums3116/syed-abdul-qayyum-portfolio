@@ -19,10 +19,15 @@ export default function ExperiencePage() {
   return (
     <>
       <PageHeader
-        title="Experience"
+        kicker="Since 2022"
+        title={
+          <>
+            My <span className="text-gradient">experience</span>
+          </>
+        }
         intro="Full-time at CodeSquad.ai since April 2024, now leading a team of 6, with contract work for Turing and a teaching role along the way."
       >
-        <a href={site.resume} target="_blank" rel="noopener" className={buttonClasses('secondary', 'mt-8')}>
+        <a href={site.resume} target="_blank" rel="noopener" className={buttonClasses('primary', 'mt-8')}>
           Download the full resume
           <Download className="h-4 w-4" aria-hidden />
         </a>
@@ -36,7 +41,7 @@ export default function ExperiencePage() {
       </Section>
 
       <Section tone="mist" labelledBy="education">
-        <SectionHeader id="education" title="Education" />
+        <SectionHeader id="education" kicker="Education" title="Where I studied" />
         <EducationList items={education} />
       </Section>
 

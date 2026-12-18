@@ -70,7 +70,7 @@ function Field({ name, label, type = 'text', autoComplete, multiline, error, def
   const id = `contact-${name}`;
   const errorId = `${id}-error`;
   const inputClass = cn(
-    'mt-2 block w-full rounded-lg border bg-paper px-4 py-3 text-ink placeholder:text-slate-soft transition-colors focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20',
+    'mt-2 block w-full rounded-2xl border bg-snow px-4 py-3.5 text-ink placeholder:text-slate-soft transition-colors focus:border-cobalt focus:bg-paper focus:outline-none focus:ring-4 focus:ring-cobalt/15',
     error ? 'border-red-400' : 'border-line',
   );
   const shared = {
@@ -85,7 +85,7 @@ function Field({ name, label, type = 'text', autoComplete, multiline, error, def
 
   return (
     <div>
-      <label htmlFor={id} className="text-[0.92rem] font-medium">
+      <label htmlFor={id} className="text-[0.92rem] font-semibold">
         {label}
       </label>
       {multiline ? <textarea {...shared} rows={6} /> : <input {...shared} type={type} autoComplete={autoComplete} />}

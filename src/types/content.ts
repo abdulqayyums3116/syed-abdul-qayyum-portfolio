@@ -1,4 +1,4 @@
-export type ProjectCategory = 'automation' | 'web' | 'design';
+export type ProjectCategory = 'web' | 'make' | 'n8n' | 'design';
 
 export interface ProjectMedia {
   kind: 'video' | 'image';
@@ -6,6 +6,8 @@ export interface ProjectMedia {
   /** Still frame shown before a video plays. */
   poster?: string;
   caption: string;
+  /** Playback speed for the autoplay preview, e.g. 1.5. */
+  playbackRate?: number;
 }
 
 export interface ProjectLink {

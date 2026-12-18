@@ -1,15 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Layers, Target, Trophy, UserRound } from 'lucide-react';
 import { categoryLabels, getProject, projects } from '@/content/projects';
 import { site } from '@/content/site';
 import { pageMetadata } from '@/lib/seo';
+import { buttonClasses } from '@/components/ui/ButtonLink';
 import { ContactBand } from '@/components/layout/ContactBand';
 import { JsonLd } from '@/components/ui/JsonLd';
-import { TagList } from '@/components/ui/Tag';
+import { Reveal } from '@/components/ui/Reveal';
 import { ProjectMediaPlayer } from '@/components/projects/ProjectMediaPlayer';
 import { ProjectCard } from '@/components/projects/ProjectCard';
+import { CategoryChip } from '@/components/projects/CategoryChip';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -32,106 +34,159 @@ export default async function ProjectPage({ params }: Params) {
   if (!project) notFound();
 
   const index = projects.findIndex((p) => p.slug === project.slug);
+  const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
-  const related = projects.filter((p) => p.category === project.category && p.slug !== project.slug).slice(0, 2);
+  const related = projects.filter((p) => p.category === project.category && p.slug !== project.slug).slice(0, 3);
+  const [lead, ...moreMedia] = project.media;
 
   return (
     <>
       <article>
-        <header className="border-b border-line">
+        <header className="relative overflow-hidden">
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+            <div className="absolute -left-32 -top-40 h-[26rem] w-[26rem] rounded-full bg-cobalt/20 blur-[100px] animate-drift" />
+            <div className="absolute right-[-6rem] top-0 h-[22rem] w-[22rem] rounded-full bg-violet/20 blur-[100px] animate-drift [animation-delay:-7s]" />
+          </div>
           <div className="container pb-12 pt-10 sm:pt-14">
-            <Link href="/projects" className="inline-flex items-center gap-1.5 text-[0.92rem] text-slate hover:text-ink">
+            <Link
+              href="/projects"
+              className="rise inline-flex items-center gap-1.5 rounded-full bg-paper px-4 py-2 text-[0.9rem] font-semibold text-ink shadow-soft ring-1 ring-line transition-transform hover:-translate-x-0.5"
+            >
               <ArrowLeft className="h-4 w-4" aria-hidden />
-              All work
+              All projects
             </Link>
-            <p className="mt-8 text-[0.95rem] text-slate">
-              {project.client} <span aria-hidden>/</span> {categoryLabels[project.category]}
+            <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ '--d': '60ms' } as React.CSSProperties}>
+              <CategoryChip category={project.category} />
+              <span className="text-[0.95rem] font-medium text-slate">{project.client}</span>
+            </div>
+            <h1 className="rise mt-4 max-w-4xl text-display-xl font-bold" style={{ '--d': '120ms' } as React.CSSProperties}>
+              {project.title}
+            </h1>
+            <p className="rise mt-5 max-w-2xl text-lg text-slate sm:text-xl" style={{ '--d': '180ms' } as React.CSSProperties}>
+              {project.summary}
             </p>
-            <h1 className="mt-2 max-w-4xl text-display-lg font-semibold">{project.title}</h1>
-            <p className="mt-5 max-w-2xl text-lg text-slate">{project.summary}</p>
-            <dl className="mt-10 grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
-              <div>
-                <dt className="text-[0.85rem] text-slate">My role</dt>
-                <dd className="mt-1 font-medium">{project.role}</dd>
+            {project.links && (
+              <div className="rise mt-8 flex flex-wrap gap-3" style={{ '--d': '240ms' } as React.CSSProperties}>
+                {project.links.map((l, i) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={buttonClasses(i === 0 ? 'primary' : 'secondary')}>
+                    {l.label}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </a>
+                ))}
               </div>
-              <div className="sm:col-span-2">
-                <dt className="text-[0.85rem] text-slate">Stack</dt>
-                <dd className="mt-2">
-                  <TagList items={project.stack} />
-                </dd>
-              </div>
-            </dl>
+            )}
           </div>
         </header>
 
-        <div className="container grid gap-12 py-14 lg:grid-cols-[1fr_20rem] lg:gap-16 lg:py-20">
-          <div className="min-w-0 space-y-12">
-            <section aria-labelledby="built" className="max-w-3xl">
-              <h2 id="built" className="text-display-md font-semibold">What I built</h2>
-              <ul className="mt-6 space-y-4">
-                {project.contributions.map((c) => (
-                  <li key={c} className="flex gap-3">
-                    <span aria-hidden className="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt" />
-                    <span>{c}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-            {project.media.map((m, i) => (
-              <ProjectMediaPlayer key={m.src} media={m} priority={i === 0} />
-            ))}
+        <div className="container">
+          <div className="rise" style={{ '--d': '300ms' } as React.CSSProperties}>
+            <ProjectMediaPlayer media={lead} priority />
           </div>
 
-          <aside className="space-y-10 max-lg:order-first lg:sticky lg:top-24 lg:self-start">
-            <section aria-labelledby="context">
-              <h2 id="context" className="text-lg font-semibold">The brief</h2>
-              <p className="mt-2 text-[0.97rem] text-slate">{project.context}</p>
-            </section>
+          <div className="grid gap-12 py-16 lg:grid-cols-[1fr_22rem] lg:gap-14 lg:py-20">
+            <div className="min-w-0">
+              <Reveal>
+                <h2 className="text-display-md font-bold">What I built</h2>
+              </Reveal>
+              <ul className="mt-8 grid gap-4">
+                {project.contributions.map((c, i) => (
+                  <Reveal as="li" key={c} delay={i * 70} className="card flex gap-4 p-5">
+                    <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-signal" aria-hidden />
+                    <span className="text-ink-soft">{c}</span>
+                  </Reveal>
+                ))}
+              </ul>
 
-            {project.outcomes && (
-              <section aria-labelledby="outcomes">
-                <h2 id="outcomes" className="text-lg font-semibold">Results</h2>
-                <ul className="mt-3 space-y-2">
-                  {project.outcomes.map((o) => (
-                    <li key={o} className="flex gap-2.5 text-[0.97rem]">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-signal" aria-hidden />
-                      {o}
+              {moreMedia.length > 0 && (
+                <div className="mt-14 space-y-10">
+                  {moreMedia.map((m) => (
+                    <Reveal key={m.src}>
+                      <ProjectMediaPlayer media={m} />
+                    </Reveal>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
+              <Reveal className="card p-6">
+                <h2 className="flex items-center gap-2 font-display text-lg font-bold">
+                  <Target className="h-5 w-5 text-cobalt" aria-hidden />
+                  The brief
+                </h2>
+                <p className="mt-2 text-[0.97rem] text-slate">{project.context}</p>
+              </Reveal>
+              <Reveal className="card p-6" delay={80}>
+                <h2 className="flex items-center gap-2 font-display text-lg font-bold">
+                  <UserRound className="h-5 w-5 text-violet" aria-hidden />
+                  My role
+                </h2>
+                <p className="mt-2 text-[0.97rem] text-slate">{project.role}</p>
+              </Reveal>
+              <Reveal className="card p-6" delay={160}>
+                <h2 className="flex items-center gap-2 font-display text-lg font-bold">
+                  <Layers className="h-5 w-5 text-aqua" aria-hidden />
+                  Stack
+                </h2>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {project.stack.map((s) => (
+                    <li key={s} className="rounded-full bg-mist px-3 py-1 text-[0.8rem] font-medium text-ink-soft">
+                      {s}
                     </li>
                   ))}
                 </ul>
-              </section>
-            )}
+              </Reveal>
+              {project.outcomes && (
+                <Reveal className="card bg-gradient-to-br from-signal-wash to-paper p-6" delay={240}>
+                  <h2 className="flex items-center gap-2 font-display text-lg font-bold">
+                    <Trophy className="h-5 w-5 text-sun" aria-hidden />
+                    Results
+                  </h2>
+                  <ul className="mt-3 space-y-2">
+                    {project.outcomes.map((o) => (
+                      <li key={o} className="flex gap-2.5 text-[0.95rem] text-ink-soft">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-signal" aria-hidden />
+                        {o}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              )}
+            </aside>
+          </div>
 
-            {project.links && (
-              <ul className="space-y-2">
-                {project.links.map((l) => (
-                  <li key={l.href}>
-                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-1 font-medium">
-                      {l.label}
-                      <ArrowUpRight className="h-4 w-4" aria-hidden />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </aside>
-
+          <nav aria-label="More projects" className="grid gap-4 border-t border-line py-10 sm:grid-cols-2">
+            <Link href={`/projects/${prev.slug}`} className="group card flex items-center gap-4 p-5 transition-all hover:-translate-y-1 hover:shadow-lift">
+              <ArrowLeft className="h-5 w-5 shrink-0 text-slate transition-transform group-hover:-translate-x-1" aria-hidden />
+              <span>
+                <span className="block text-sm text-slate">Previous project</span>
+                <span className="block font-display font-bold">{prev.title}</span>
+              </span>
+            </Link>
+            <Link href={`/projects/${next.slug}`} className="group card flex items-center justify-end gap-4 p-5 text-right transition-all hover:-translate-y-1 hover:shadow-lift">
+              <span>
+                <span className="block text-sm text-slate">Next project</span>
+                <span className="block font-display font-bold">{next.title}</span>
+              </span>
+              <ArrowRight className="h-5 w-5 shrink-0 text-slate transition-transform group-hover:translate-x-1" aria-hidden />
+            </Link>
+          </nav>
         </div>
       </article>
 
       {related.length > 0 && (
-        <section aria-labelledby="more" className="border-t border-line bg-mist py-16">
+        <section aria-labelledby="more" className="bg-gradient-to-b from-mist/70 to-snow py-16 sm:py-20">
           <div className="container">
-            <div className="mb-10 flex items-end justify-between gap-4">
-              <h2 id="more" className="text-display-md font-semibold">More {categoryLabels[project.category].toLowerCase()}</h2>
-              <Link href={`/projects/${next.slug}`} className="hidden items-center gap-1 text-[0.95rem] font-medium text-cobalt sm:inline-flex">
-                Next project
-                <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-            </div>
-            <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2">
-              {related.map((p) => (
-                <ProjectCard key={p.slug} project={p} />
+            <Reveal className="mb-10">
+              <h2 id="more" className="text-display-md font-bold">
+                More {categoryLabels[project.category].replace('Full stack', 'full stack')}
+              </h2>
+            </Reveal>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((p, i) => (
+                <Reveal key={p.slug} delay={i * 90}>
+                  <ProjectCard project={p} />
+                </Reveal>
               ))}
             </div>
           </div>

@@ -17,19 +17,19 @@ export function RecognitionGallery({ items }: { items: Recognition[] }) {
 
   return (
     <>
-      <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item) => (
           <li key={item.title}>
-            <button type="button" onClick={() => open(item)} className="group block w-full text-left">
-              <span className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-mist ring-1 ring-line">
+            <button type="button" onClick={() => open(item)} className="card group block h-full w-full overflow-hidden text-left transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift">
+              <span className="relative block aspect-[4/3] overflow-hidden bg-mist">
                 <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
               </span>
-              <span className="mt-4 block text-[0.82rem] text-slate">
+              <span className="mx-5 mt-4 inline-flex rounded-full bg-cobalt-wash px-2.5 py-0.5 text-[0.75rem] font-semibold text-cobalt">
                 {item.kind}
                 {item.date && ` · ${item.date}`}
               </span>
-              <span className="mt-1 block font-medium leading-snug group-hover:text-cobalt">{item.title}</span>
-              <span className="mt-1 block text-[0.92rem] text-slate">{item.issuer}</span>
+              <span className="mx-5 mt-2 block font-display font-bold leading-snug group-hover:text-cobalt">{item.title}</span>
+              <span className="mx-5 mb-5 mt-1 block text-[0.9rem] text-slate">{item.issuer}</span>
             </button>
           </li>
         ))}
@@ -39,7 +39,7 @@ export function RecognitionGallery({ items }: { items: Recognition[] }) {
         ref={dialogRef}
         onClose={() => setActive(null)}
         onClick={(e) => e.target === dialogRef.current && dialogRef.current?.close()}
-        className="w-[min(64rem,calc(100vw-2rem))] max-w-none rounded-2xl bg-paper p-0 backdrop:bg-ink/70"
+        className="w-[min(64rem,calc(100vw-2rem))] max-w-none rounded-3xl bg-paper p-0 backdrop:bg-ink/70 backdrop:backdrop-blur-sm"
         aria-label={active?.title}
       >
         {active && (

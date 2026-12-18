@@ -3,13 +3,13 @@ import { cn } from '@/lib/cn';
 type Tone = 'mist' | 'paper';
 
 const tones: Record<Tone, string> = {
-  mist: 'bg-mist',
-  paper: 'bg-paper ring-1 ring-inset ring-line',
+  mist: 'bg-mist text-ink-soft',
+  paper: 'bg-paper text-ink-soft ring-1 ring-inset ring-line',
 };
 
 export function Tag({ children, tone = 'mist', className }: { children: React.ReactNode; tone?: Tone; className?: string }) {
   return (
-    <span className={cn('inline-flex items-center rounded-md px-2.5 py-1 text-[0.8rem] font-medium text-slate', tones[tone], className)}>
+    <span className={cn('inline-flex items-center rounded-full px-3 py-1 text-[0.8rem] font-medium', tones[tone], className)}>
       {children}
     </span>
   );
