@@ -31,6 +31,8 @@ export interface Project {
   /** Short paragraph on the client and the problem. */
   context: string;
   stack: string[];
+  /** Services delivered, shown as tags on cards. The tech stack shows on the detail page. */
+  services: string[];
   media: ProjectMedia[];
   links?: ProjectLink[];
   featured?: boolean;

@@ -4,7 +4,7 @@
  */
 export const site = {
   name: 'Syed Abdul Qayyum',
-  shortName: 'Abdul Qayyum',
+  shortName: 'Syed Abdul Qayyum',
   url: 'https://abdulqayyum.site',
   role: 'Full Stack Developer & AI Automation Engineer',
   headline: 'Team Lead · Full Stack Developer · AI Automation Engineer',

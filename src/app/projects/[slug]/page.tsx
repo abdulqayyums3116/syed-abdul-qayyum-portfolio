@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Layers, Target, Trophy, UserRound } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Layers, Sparkles, Target, Trophy, UserRound } from 'lucide-react';
 import { categoryLabels, getProject, projects } from '@/content/projects';
 import { site } from '@/content/site';
 import { pageMetadata } from '@/lib/seo';
@@ -123,10 +123,23 @@ export default async function ProjectPage({ params }: Params) {
                 </h2>
                 <p className="mt-2 text-[0.97rem] text-slate">{project.role}</p>
               </Reveal>
+              <Reveal className="card p-6" delay={120}>
+                <h2 className="flex items-center gap-2 font-display text-lg font-bold">
+                  <Sparkles className="h-5 w-5 text-sun" aria-hidden />
+                  Services delivered
+                </h2>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {project.services.map((s) => (
+                    <li key={s} className="rounded-full bg-cobalt-wash px-3 py-1 text-[0.8rem] font-semibold text-cobalt-deep">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
               <Reveal className="card p-6" delay={160}>
                 <h2 className="flex items-center gap-2 font-display text-lg font-bold">
                   <Layers className="h-5 w-5 text-aqua" aria-hidden />
-                  Stack
+                  Tech stack
                 </h2>
                 <ul className="mt-3 flex flex-wrap gap-1.5">
                   {project.stack.map((s) => (
@@ -203,7 +216,7 @@ export default async function ProjectPage({ params }: Params) {
           description: project.summary,
           url: `${site.url}/projects/${project.slug}`,
           creator: { '@type': 'Person', name: site.name, url: site.url },
-          keywords: project.stack.join(', '),
+          keywords: [...project.services, ...project.stack].join(', '),
         }}
       />
     </>

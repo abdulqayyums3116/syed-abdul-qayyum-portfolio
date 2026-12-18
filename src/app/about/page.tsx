@@ -31,7 +31,7 @@ export default function AboutPage() {
               About me
             </p>
             <h1 id="about-title" className="rise text-display-xl font-bold" style={{ '--d': '80ms' } as React.CSSProperties}>
-              Hi, I&apos;m <span className="text-gradient">Abdul Qayyum</span>
+              Hi, I&apos;m <span className="text-gradient">Syed Abdul Qayyum</span>
             </h1>
             <div className="rise mt-8 max-w-prose space-y-5 text-[1.08rem] text-ink-soft" style={{ '--d': '160ms' } as React.CSSProperties}>
               <p className="text-xl font-medium text-ink">
