@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-/** Shared by the server action. Limits match the database CHECK constraints in supabase/migrations. */
+/** Shared by the server action. Keeps each message a sensible size before it goes to the webhook. */
 export const contactSchema = z.object({
   name: z.string().trim().min(2, 'Enter your name.').max(100, 'Keep your name under 100 characters.'),
   email: z.string().trim().email('Enter a valid email address.').max(254, 'That email address is too long.'),

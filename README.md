@@ -50,23 +50,21 @@ npm run typecheck
 
 | Name | Needed for |
 | --- | --- |
-| `SUPABASE_URL` | Saving contact form messages |
-| `SUPABASE_ANON_KEY` | Saving contact form messages (server only, never sent to the browser) |
-| `RESEND_API_KEY` | Optional: email alert for each new message |
-| `CONTACT_NOTIFY_EMAIL` | Optional: where the alert goes |
-| `CONTACT_FROM_EMAIL` | Optional: sender for the alert, from a domain verified in Resend |
+| `MAKE_WEBHOOK_URL` | Contact form: each message is sent here (server only, never sent to the browser) |
 
-Without the Supabase values the site still works, and the form tells visitors to email instead.
+Without it the site still works, and the form tells visitors to email instead.
 
-## Contact form security
+## Contact form
 
-Messages are written by a server action (`src/lib/contact/actions.ts`) with validation, a honeypot and a light
-rate limit. The migration `supabase/migrations/20261218090000_lock_down_contact_messages.sql` removes the old
-policy that let anyone read every message, and leaves visitors able to insert only. Read your messages in the
-Supabase dashboard under Table editor → `contact_messages`.
+Messages are handled by a server action (`src/lib/contact/actions.ts`) with validation, a honeypot and a light
+rate limit, then sent as JSON to a Make.com custom webhook. The Make scenario emails you each new message.
 
-Apply it once, either with the Supabase CLI (`supabase db push`) or by pasting the file into the SQL editor
-of the project and running it.
+Fields sent: `name`, `email`, `subject`, `message`, `submitted_at` (ISO, UTC), `submitted_at_pkt`
+(Pakistan time), `page`, `source`.
+
+The old Supabase table is no longer used by the site. If you keep the Supabase project, run
+`supabase/migrations/20261218090000_lock_down_contact_messages.sql` once in its SQL editor so the old
+messages can't be read through the public key.
 
 ## Deploy
 
