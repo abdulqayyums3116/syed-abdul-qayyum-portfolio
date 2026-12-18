@@ -219,25 +219,42 @@
 /* ---- Service ecosystem (home) ---- */
 @keyframes eco-dash { to { stroke-dashoffset: -7; } }
 .eco-flow { animation: eco-dash 1.6s linear infinite; }
-/* One service at a time lights up, walking round the six (6 x 2.5s). */
-@keyframes eco-on { 0%, 15% { opacity: 1; } 18%, 100% { opacity: 0; } }
-@keyframes eco-line-on { 0%, 15% { opacity: 1; } 18%, 100% { opacity: 0.25; } }
-.eco-line { opacity: 0.25; animation: eco-dash 1.6s linear infinite, eco-line-on 15s ease-in-out infinite both; animation-delay: 0s, calc(var(--i) * 2.5s); }
-.eco-dot::after {
-  content: ''; position: absolute; inset: -6px; border-radius: 1.25rem;
-  box-shadow: 0 0 0 3px rgba(47, 91, 255, 0.25), 0 10px 24px -8px rgba(47, 91, 255, 0.55);
-  opacity: 0; animation: eco-on 15s ease-in-out infinite both; animation-delay: calc(var(--i) * 2.5s);
-}
-.eco-node .eco-dot { transition: transform 0.3s; }
-.eco-node:hover .eco-dot { transform: scale(1.08); }
-.eco-row::before {
-  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: 0 0 0 2px rgba(47, 91, 255, 0.35), 0 14px 30px -14px rgba(47, 91, 255, 0.45);
-  opacity: 0; animation: eco-on 15s ease-in-out infinite both; animation-delay: calc(var(--i) * 2.5s);
-}
-.eco-bar { transform-origin: left; transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms); }
-html.js [data-reveal]:not(.is-in) .eco-bar { transform: scaleX(0); }
+/* The active service (data-on) lights its link, node and tab; the others stay quiet. */
+.eco-link .eco-line { opacity: 0.18; transition: opacity 0.4s; }
+.eco-link[data-on] .eco-line { opacity: 1; }
+.eco-packet { opacity: 0; transition: opacity 0.3s; }
+.eco-link[data-on] .eco-packet { opacity: 1; }
+.eco-node { cursor: pointer; }
+.eco-node .eco-dot { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s; }
+.eco-node:hover .eco-dot { transform: scale(1.06); }
+.eco-node[data-on] .eco-dot { transform: scale(1.14); box-shadow: 0 0 0 5px #fff, 0 0 0 7px rgba(47, 91, 255, 0.3), 0 14px 30px -10px rgba(47, 91, 255, 0.6); }
+.eco-label { position: relative; z-index: 1; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, color 0.3s; }
+.eco-node[data-on] .eco-label { background: #0b1126; color: #fff; transform: translateY(6px); }
+.eco-tab[data-on] { background: #0b1126; color: #fff; box-shadow: none; }
+/* Agent core */
+@keyframes eco-spin { to { transform: rotate(360deg); } }
+@keyframes eco-halo { 0%, 100% { transform: scale(0.92); opacity: 0.9; } 50% { transform: scale(1.06); opacity: 0.45; } }
+@keyframes eco-think { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+.eco-ring { animation: eco-spin 22s linear infinite; }
+.eco-ring-rev { animation-duration: 9s; animation-direction: reverse; }
+.eco-halo { animation: eco-halo 3.2s ease-in-out infinite; }
+.eco-think i { animation: eco-think 1.2s ease-in-out infinite; }
+.eco-think i:nth-child(2) { animation-delay: 0.15s; }
+.eco-think i:nth-child(3) { animation-delay: 0.3s; }
+/* Showcase cards share one grid cell; only the active one shows. Its progress line moves the showcase on. */
+.eco-panel { transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s; }
+.eco-panel:not([data-on]) { visibility: hidden; opacity: 0; transform: translateY(10px); }
+@keyframes eco-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.eco-progress { transform: scaleX(0); }
+.eco-panel[data-on] .eco-progress { animation: eco-progress 7s linear forwards; }
+[data-eco]:hover .eco-progress, [data-eco]:has(:focus-visible) .eco-progress,
+html.js [data-reveal]:not(.is-in) .eco-progress { animation-play-state: paused; }
+.eco-bar { transform-origin: left; transform: scaleX(0); transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s; }
+.eco-panel[data-on] .eco-bar { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) {
-  .eco-flow, .eco-line, .eco-dot::after, .eco-row::before { animation: none !important; }
-  .eco-line { opacity: 0.6; }
+  .eco-flow, .eco-ring, .eco-halo, .eco-think i { animation: none !important; }
+  .eco-packet { display: none; }
+  .eco-panel[data-on] .eco-progress { animation: none; transform: scaleX(1); }
+  .eco-panel, .eco-bar { transition: none; }
 }
+
