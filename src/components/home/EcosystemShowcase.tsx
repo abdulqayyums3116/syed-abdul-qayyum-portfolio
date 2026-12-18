@@ -1,12 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
 import { ArrowUpRight, Bot } from 'lucide-react';
 import type { HubService, ServiceId } from '@/content/services';
 import { RevealCount } from '@/components/ui/RevealCount';
 import { serviceLook } from './services/look';
 import { ServiceVisual } from './services/ServiceVisual';
+import { useRotator } from '@/hooks/useRotator';
 
 export type ShowcaseItem = HubService & { exampleLinks: { slug: string; title: string }[] };
 
@@ -23,14 +23,13 @@ const look: Record<ServiceId, { bg: string; stroke: string; bar: string }> = {
 /**
  * The services as one system: an AI agent at the centre with the six services around it, and a card that
  * shows one service at a time with its results. The card moves on by itself when the progress line along its
- * top fills (pure CSS, so it pauses on hover and stops for reduced motion); a click on a tab or a node jumps
+ * top fills, every 6 seconds (a JS timer, so it also runs with reduced motion and under the pointer); a click on a tab or a node jumps
  * straight to that service. Elements that follow the active service carry data-eco-i and get data-on, so the
  * static preview can drive the same markup without React.
  */
 export function EcosystemShowcase({ items }: { items: ShowcaseItem[] }) {
-  const [active, setActive] = useState(0);
   const n = items.length;
-  const next = () => setActive((a) => (a + 1) % n);
+  const { ref, active, round, select: setActive, paused } = useRotator<HTMLDivElement>(n);
   const on = (i: number) => (i === active ? '' : undefined);
 
   const pos = items.map((_, i) => {
@@ -39,7 +38,7 @@ export function EcosystemShowcase({ items }: { items: ShowcaseItem[] }) {
   });
 
   return (
-    <div data-eco className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
+    <div ref={ref} data-eco data-paused={paused ? '' : undefined} className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
       {/* Diagram: the agent core and the six services around it */}
       <div className="relative mx-auto aspect-square w-full max-w-[34rem]">
         <svg aria-hidden viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible">
@@ -163,7 +162,7 @@ export function EcosystemShowcase({ items }: { items: ShowcaseItem[] }) {
                 className="eco-panel relative flex min-w-0 flex-col overflow-hidden rounded-3xl bg-paper p-6 shadow-soft ring-1 ring-line [grid-area:1/1] sm:p-8"
               >
                 <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-mist">
-                  <span onAnimationEnd={next} className={`eco-progress block h-full origin-left bg-gradient-to-r ${look[s.id].bar}`} />
+                  <span key={round} className={`eco-progress block h-full origin-left bg-gradient-to-r ${look[s.id].bar}`} />
                 </span>
 
                 <div className="flex items-center gap-3">

@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useRef, useState } from 'react';
+import { useRotator } from '@/hooks/useRotator';
 import { Maximize2, X } from 'lucide-react';
 import type { Recognition } from '@/types/content';
 
@@ -14,14 +15,14 @@ const kindTone: Record<Recognition['kind'], string> = {
 
 /**
  * Certificates one at a time: a large framed print on the left and the full list on the right.
- * Like the services showcase on Home it moves on by itself when the line under the print fills (6 seconds),
- * pauses on hover, and a click on any row jumps to that certificate. Selecting the print opens it full size.
+ * Like the services showcase on Home it moves on by itself every 6 seconds (a JS timer, so reduced motion and hover
+ * don't stop it), and a click on any row jumps to that certificate. Selecting the print opens it full size.
  */
 export function RecognitionGallery({ items }: { items: Recognition[] }) {
-  const [active, setActive] = useState(0);
   const [zoom, setZoom] = useState<Recognition | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const n = items.length;
+  const { ref, active, round, select: setActive, paused } = useRotator<HTMLDivElement>(n);
   const on = (i: number) => (i === active ? '' : undefined);
 
   const open = (item: Recognition) => {
@@ -31,7 +32,7 @@ export function RecognitionGallery({ items }: { items: Recognition[] }) {
 
   return (
     <>
-      <div data-eco className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
+      <div ref={ref} data-eco data-paused={paused ? '' : undefined} className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
         <div className="relative mx-auto w-full min-w-0 max-w-lg">
           <div aria-hidden className="absolute -inset-2 rounded-[2.5rem] sm:-inset-4 bg-gradient-to-br from-cobalt/15 via-violet/10 to-sun/15 blur-2xl" />
           <div className="relative grid">
@@ -57,7 +58,7 @@ export function RecognitionGallery({ items }: { items: Recognition[] }) {
                   </span>
                 </button>
                 <span aria-hidden className="mt-4 block h-1 overflow-hidden rounded-full bg-line">
-                  <span onAnimationEnd={() => setActive((a) => (a + 1) % n)} className="eco-progress block h-full origin-left rounded-full bg-brand" />
+                  <span key={round} className="eco-progress block h-full origin-left rounded-full bg-brand" />
                 </span>
               </figure>
             ))}

@@ -247,8 +247,8 @@
 @keyframes eco-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .eco-progress { transform: scaleX(0); }
 .eco-panel[data-on] .eco-progress { animation: eco-progress 6s linear forwards; }
-[data-eco]:hover .eco-progress, [data-eco]:has(:focus-visible) .eco-progress,
-html.js [data-reveal]:not(.is-in) .eco-progress { animation-play-state: paused; }
+/* The bar only shows time; a JS timer moves the card on. It waits with the timer while the block is off screen. */
+[data-eco][data-paused] .eco-progress { animation-play-state: paused; }
 /* Inside the showcase, a card's animations restart each time it becomes active. */
 html.js .eco-panel:not([data-on]) .count-up,
 html.js .eco-panel:not([data-on]) .svc-s1, html.js .eco-panel:not([data-on]) .svc-s2, html.js .eco-panel:not([data-on]) .svc-s3,
