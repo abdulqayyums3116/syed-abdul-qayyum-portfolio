@@ -6,10 +6,12 @@ import { contactSchema, type ContactField, type ContactState } from './schema';
 /**
  * Contact form handler. Runs only on the server, so the webhook address never reaches the browser.
  *
- * Each valid message is sent as JSON to a Make.com custom webhook (env MAKE_WEBHOOK_URL). The Make
- * scenario behind it emails Syed straight away. Payload fields: name, email, subject, message,
+ * Each valid message is sent as JSON to Syed's Make.com custom webhook. MAKE_WEBHOOK_URL overrides it if set.
+ * The Make scenario behind it emails Syed straight away. Payload fields: name, email, subject, message,
  * submitted_at (ISO, UTC), submitted_at_pkt (Pakistan time, readable), page, source.
  */
+const DEFAULT_WEBHOOK = 'https://hook.us2.make.com/kn9a85suwl8gymvhkqt9r5zmtufcvfmc';
+
 export async function sendContactMessage(_prev: ContactState, formData: FormData): Promise<ContactState> {
   // Honeypot: real visitors never see or fill this field.
   if (String(formData.get('company_website') ?? '').length > 0) return { status: 'success' };
@@ -35,11 +37,7 @@ export async function sendContactMessage(_prev: ContactState, formData: FormData
     return { status: 'error', message: 'Too many messages from this connection. Try again in a few minutes, or email me directly.', values: raw };
   }
 
-  const webhook = process.env.MAKE_WEBHOOK_URL;
-  if (!webhook) {
-    console.error('[contact] MAKE_WEBHOOK_URL is not set');
-    return { status: 'error', message: 'The form is not available right now. Please email me instead.', values: raw };
-  }
+  const webhook = process.env.MAKE_WEBHOOK_URL || DEFAULT_WEBHOOK;
 
   const now = new Date();
   const payload = {
