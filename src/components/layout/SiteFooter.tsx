@@ -1,25 +1,27 @@
 import Link from 'next/link';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { nav, site } from '@/content/site';
-import { GithubIcon, LinkedinIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
+import { FacebookIcon, GithubIcon, InstagramIcon, LinkedinIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
 import { Wordmark } from './Wordmark';
 
 const socials = [
   { label: 'LinkedIn', href: site.social.linkedin, Icon: LinkedinIcon },
   { label: 'GitHub', href: site.social.github, Icon: GithubIcon },
+  { label: 'Facebook', href: site.social.facebook, Icon: FacebookIcon },
+  { label: 'Instagram', href: site.social.instagram, Icon: InstagramIcon },
   { label: 'WhatsApp', href: site.whatsapp, Icon: WhatsappIcon },
 ];
 
 export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden bg-ink text-white">
-      <div aria-hidden className="absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-cobalt/30 blur-[120px]" />
+      <div aria-hidden className="absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-cobalt/30 soft-blob" />
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-soft/70 to-transparent" />
       <div className="container relative grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
         <div className="max-w-sm">
           <Wordmark light />
           <p className="mt-5 text-white/70">
-            {site.role} at {site.company}. I build web apps and AI automations that run real businesses.
+            {site.role}. I build web apps and automate business systems so teams spend less time on manual work and more on growth.
           </p>
           <ul className="mt-6 space-y-2.5 text-white/80">
             <li>
@@ -56,7 +58,7 @@ export function SiteFooter() {
 
         <div>
           <h2 className="font-display text-sm font-semibold text-white">Find me online</h2>
-          <ul className="mt-4 flex gap-3">
+          <ul className="mt-4 flex flex-wrap gap-3">
             {socials.map(({ label, href, Icon }) => (
               <li key={label}>
                 <a

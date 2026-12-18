@@ -26,8 +26,8 @@ export default function OpengraphImage() {
             style={{
               width: 64,
               height: 64,
-              borderRadius: 14,
-              background: '#15171C',
+              borderRadius: 32,
+              background: 'linear-gradient(135deg, #2F5BFF, #7C3AED)',
               color: '#FFFFFF',
               display: 'flex',
               alignItems: 'center',
@@ -45,9 +45,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 38, color: '#2647D9', marginTop: 18 }}>{site.role}</div>
         </div>
         <div style={{ display: 'flex', gap: 16, fontSize: 26, color: '#596070' }}>
-          <span>Team lead at {site.company}</span>
-          <span>·</span>
-          <span>Next.js, Django, n8n, Make.com</span>
+          <span>Web apps, business automation, SEO, AEO and GEO</span>
         </div>
       </div>
     ),

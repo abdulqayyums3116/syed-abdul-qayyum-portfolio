@@ -12,7 +12,7 @@ import { EducationList } from '@/components/experience/EducationList';
 export const metadata = pageMetadata({
   title: 'Experience',
   path: '/experience',
-  description: 'Career history of Syed Abdul Qayyum: team lead at CodeSquad.ai, LLM Java developer at Turing, AI automation instructor, and BSc in Information Engineering Technology.',
+  description: 'Career history of Syed Abdul Qayyum: team lead and full stack developer, LLM Java developer at Turing, AI automation instructor, and BSc in Information Engineering Technology.',
 });
 
 export default function ExperiencePage() {
@@ -25,7 +25,7 @@ export default function ExperiencePage() {
             My <span className="text-gradient">experience</span>
           </>
         }
-        intro="Full-time at CodeSquad.ai since April 2024, now leading a team of 6, with contract work for Turing and a teaching role along the way."
+        intro="Four years of building web apps and automation systems, leading delivery on client projects, LLM work for Turing and teaching AI automation."
       >
         <a href={site.resume} target="_blank" rel="noopener" className={buttonClasses('primary', 'mt-8')}>
           Download the full resume

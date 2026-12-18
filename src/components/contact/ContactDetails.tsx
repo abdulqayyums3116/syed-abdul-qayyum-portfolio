@@ -1,6 +1,6 @@
 import { Mail, MapPin, Phone, FileText } from 'lucide-react';
 import { site } from '@/content/site';
-import { GithubIcon, LinkedinIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
+import { FacebookIcon, GithubIcon, InstagramIcon, LinkedinIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
 
 const direct = [
   { label: 'Email', value: site.email, href: `mailto:${site.email}`, icon: Mail, color: 'bg-cobalt' },
@@ -12,6 +12,8 @@ const direct = [
 const profiles = [
   { label: 'LinkedIn', href: site.social.linkedin, icon: LinkedinIcon },
   { label: 'GitHub', href: site.social.github, icon: GithubIcon },
+  { label: 'Facebook', href: site.social.facebook, icon: FacebookIcon },
+  { label: 'Instagram', href: site.social.instagram, icon: InstagramIcon },
   { label: 'Resume (PDF)', href: site.resume, icon: FileText },
 ] as const;
 

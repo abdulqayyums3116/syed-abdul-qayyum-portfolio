@@ -1,15 +1,17 @@
 import Image from 'next/image';
-import { ArrowRight, GraduationCap, Rocket, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, BrainCircuit, Code2, TrendingUp, Users, Workflow, PenTool } from 'lucide-react';
 import { site } from '@/content/site';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Reveal } from '@/components/ui/Reveal';
 import office from '../../../public/images/office.jpg';
 
 const points = [
-  { icon: Users, color: 'bg-cobalt', title: 'Team lead since 2026', body: 'Developers, automation, SEO and sales people on one team.' },
-  { icon: Rocket, color: 'bg-violet', title: 'Hands-on builder', body: 'Next.js, Django and FastAPI products from database to deploy.' },
-  { icon: Sparkles, color: 'bg-signal', title: 'AI automation', body: 'n8n and Make.com workflows with LLM steps that run every day.' },
-  { icon: GraduationCap, color: 'bg-sun', title: 'Teaches what he builds', body: 'Ran a two-month AI automation course at Concordia College.' },
+  { icon: Workflow, color: 'bg-violet', title: 'Business automation', body: 'n8n and Make.com systems that replace manual work across sales, operations and support.' },
+  { icon: Code2, color: 'bg-cobalt', title: 'Full stack development', body: 'Web apps, dashboards and CRMs in Next.js, React, Django and FastAPI, from database to deploy.' },
+  { icon: BrainCircuit, color: 'bg-signal', title: 'AI and LLM integration', body: 'AI steps that read, write, score and reply inside the workflows a business runs every day.' },
+  { icon: TrendingUp, color: 'bg-sun', title: 'Digital growth', body: 'SEO, AEO and GEO, content, Google Ads and analytics that bring in more customers.' },
+  { icon: PenTool, color: 'bg-rose', title: 'UI/UX design', body: 'Wireframes and prototypes in Figma and Adobe XD, built into fast, responsive interfaces.' },
+  { icon: Users, color: 'bg-ink-soft', title: 'Leadership and delivery', body: 'Team leadership, project management and client communication from first call to launch.' },
 ];
 
 export function AboutTeaser() {
@@ -22,8 +24,8 @@ export function AboutTeaser() {
             <Image src={office} alt={`${site.name} at work`} fill placeholder="blur" sizes="(min-width: 1024px) 440px, 90vw" className="object-cover" />
           </div>
           <div className="glass animate-float absolute -bottom-6 -right-2 rounded-2xl px-5 py-4 shadow-lift sm:-right-8">
-            <p className="font-display text-3xl font-bold text-ink">2022</p>
-            <p className="text-sm text-slate">started at {site.company}</p>
+            <p className="font-display text-3xl font-bold text-ink">4+ years</p>
+            <p className="text-sm text-slate">building and automating</p>
           </div>
         </Reveal>
 
@@ -34,12 +36,12 @@ export function AboutTeaser() {
               About me
             </p>
             <h2 id="about-teaser" className="text-display-lg font-bold">
-              I build the app, the automation and the reporting behind it.
+              I help businesses grow and run with less manual work.
             </h2>
             <p className="mt-5 text-lg text-slate">
-              A med spa that answers every lead in seconds. A college with admissions, fees and results in one system. A Shopify
-              brand whose articles write and publish themselves. I build these end to end, and I make sure the people using them
-              can run them without me.
+              I automate the work that slows a business down, from lead follow-up and bookings to reporting, content and data
+              entry. Then I build the web apps and the search presence that bring in more customers. Your team spends less time
+              on repetitive tasks and more on the work that grows the business.
             </p>
           </Reveal>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">

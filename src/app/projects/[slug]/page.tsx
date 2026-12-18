@@ -44,8 +44,8 @@ export default async function ProjectPage({ params }: Params) {
       <article>
         <header className="relative overflow-hidden">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-            <div className="absolute -left-32 -top-40 h-[26rem] w-[26rem] rounded-full bg-cobalt/20 blur-[100px] animate-drift" />
-            <div className="absolute right-[-6rem] top-0 h-[22rem] w-[22rem] rounded-full bg-violet/20 blur-[100px] animate-drift [animation-delay:-7s]" />
+            <div className="absolute -left-32 -top-40 h-[26rem] w-[26rem] rounded-full bg-cobalt/25 soft-blob" />
+            <div className="absolute right-[-6rem] top-0 h-[22rem] w-[22rem] rounded-full bg-violet/25 soft-blob" />
           </div>
           <div className="container pb-12 pt-10 sm:pt-14">
             <Link

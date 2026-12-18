@@ -10,8 +10,8 @@ export function PageHeader({ title, kicker, intro, children }: Props) {
   return (
     <div className="relative overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -left-32 -top-48 h-[28rem] w-[28rem] rounded-full bg-cobalt/20 blur-[100px] animate-drift" />
-        <div className="absolute right-[-8rem] top-[-6rem] h-[24rem] w-[24rem] rounded-full bg-violet/20 blur-[100px] animate-drift [animation-delay:-7s]" />
+        <div className="absolute -left-32 -top-48 h-[28rem] w-[28rem] rounded-full bg-cobalt/25 soft-blob" />
+        <div className="absolute right-[-8rem] top-[-6rem] h-[24rem] w-[24rem] rounded-full bg-violet/25 soft-blob" />
         <div className="dot-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]" />
       </div>
       <div className="container pb-14 pt-14 sm:pb-16 sm:pt-20">

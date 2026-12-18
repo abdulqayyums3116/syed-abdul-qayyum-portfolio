@@ -12,7 +12,7 @@ import office from '../../../public/images/office.jpg';
 export const metadata = pageMetadata({
   title: 'About',
   path: '/about',
-  description: 'About Syed Abdul Qayyum: how he works, the tools he uses across automation, full stack development and design, and recognition along the way.',
+  description: 'About Syed Abdul Qayyum: full stack developer and AI automation engineer who automates business systems, builds web apps and drives growth with SEO, AEO and GEO.',
 });
 
 export default function AboutPage() {
@@ -20,8 +20,8 @@ export default function AboutPage() {
     <>
       <section aria-labelledby="about-title" className="relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -left-32 -top-48 h-[28rem] w-[28rem] rounded-full bg-cobalt/20 blur-[100px] animate-drift" />
-          <div className="absolute right-[-8rem] top-40 h-[26rem] w-[26rem] rounded-full bg-violet/20 blur-[100px] animate-drift [animation-delay:-7s]" />
+          <div className="absolute -left-32 -top-48 h-[28rem] w-[28rem] rounded-full bg-cobalt/25 soft-blob" />
+          <div className="absolute right-[-8rem] top-40 h-[26rem] w-[26rem] rounded-full bg-violet/25 soft-blob" />
           <div className="dot-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_70%)]" />
         </div>
         <div className="container grid items-center gap-14 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1fr_26rem] lg:gap-20">
@@ -34,22 +34,28 @@ export default function AboutPage() {
               Hi, I&apos;m <span className="text-gradient">Abdul Qayyum</span>
             </h1>
             <div className="rise mt-8 max-w-prose space-y-5 text-[1.08rem] text-ink-soft" style={{ '--d': '160ms' } as React.CSSProperties}>
-              <p>
-                I&apos;m {site.name}, a team lead, full stack developer and AI automation engineer at {site.company} in Lahore. I
-                lead a cross-functional team of 6 and manage four client projects at a time, and I still write code every week.
+              <p className="text-xl font-medium text-ink">
+                I&apos;m {site.name}, a full stack developer and AI automation engineer from Lahore with 4+ years of experience. I
+                help businesses grow by building the software they run on and automating the work that slows them down.
               </p>
               <p>
-                Most of my work sits where software meets operations. A med spa that needs every lead answered in seconds. A
-                college that wants admissions, fees and results in one system. A Shopify brand that needs eight marketing tools in
-                one dashboard and an AI pipeline that writes and publishes its articles. I build the app, the automation and the
-                reporting, and I make sure the people using it can run it without me.
+                I can automate almost any business system end to end: lead capture and follow-up, bookings, CRMs, invoicing,
+                recruitment, reporting, content publishing and data entry. I build these workflows in n8n and Make.com, connect
+                them to the tools a company already uses and add AI where it saves real time. Teams spend less effort on
+                repetitive tasks, and fewer things fall through the cracks.
               </p>
               <p>
-                I started at {site.company} in 2022 as a front-end and UI/UX intern, joined full-time in 2024, and moved into team
-                lead in 2026. Along the way I built Java applications for LLM training with Turing and taught a two-month AI
-                automation course at Concordia College.
+                On the build side, I develop scalable web applications with React, Next.js, TypeScript and Java, with back ends in
+                Django, FastAPI and PostgreSQL. I design the interfaces in Figma and Adobe XD before I code them.
               </p>
-              <p>I have a BSc in Information Engineering Technology from Superior University (GPA 3.42).</p>
+              <p>
+                I also drive digital growth: SEO, AEO and GEO, blog and social content, Google Ads and Google Analytics, connected
+                through a CRM so marketing, follow-up and reporting run in one place.
+              </p>
+              <p>
+                I lead teams and run client projects from first call to launch, I&apos;ve taught a two-month AI automation course,
+                and I have a BSc in Information Engineering Technology from Superior University (GPA 3.42).
+              </p>
             </div>
           </div>
           <div className="rise relative mx-auto w-full max-w-sm" style={{ '--d': '200ms' } as React.CSSProperties}>

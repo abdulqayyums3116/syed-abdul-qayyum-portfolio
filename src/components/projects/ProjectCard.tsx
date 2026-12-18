@@ -18,9 +18,9 @@ export function ProjectCard({ project, priority, headingLevel: Heading = 'h3', s
       <div className="relative">
         <ProjectCover project={project} priority={priority} className={size === 'wide' ? 'lg:aspect-[16/8.4]' : undefined} />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/35 to-transparent" />
-        <CategoryChip category={project.category} className="absolute left-4 top-4 bg-white/95 shadow-sm backdrop-blur" />
+        <CategoryChip category={project.category} className="absolute left-4 top-4 bg-white/95 shadow-sm" />
         {project.media[0].kind === 'video' && (
-          <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-ink/70 px-2.5 py-1 text-[0.7rem] font-medium text-white backdrop-blur">
+          <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-ink/70 px-2.5 py-1 text-[0.7rem] font-medium text-white">
             <span className="h-1.5 w-1.5 rounded-full bg-rose" aria-hidden />
             Live demo
           </span>

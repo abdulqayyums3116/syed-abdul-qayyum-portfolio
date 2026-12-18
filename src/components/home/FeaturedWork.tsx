@@ -29,7 +29,7 @@ export function FeaturedWork() {
             href="/projects"
             className="group relative flex h-full min-h-[18rem] flex-col justify-between overflow-hidden rounded-3xl bg-brand p-8 text-white shadow-glow transition-transform duration-500 hover:-translate-y-1.5"
           >
-            <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/15 blur-2xl transition-transform duration-700 group-hover:scale-125" />
+            <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/15 soft-blob transition-transform duration-700 group-hover:scale-125" />
             <div aria-hidden className="dot-grid absolute inset-0 opacity-30 [mask-image:linear-gradient(to_bottom,#000,transparent)]" />
             <p className="relative font-display text-6xl font-bold">{projects.length}</p>
             <div className="relative">

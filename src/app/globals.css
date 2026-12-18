@@ -34,19 +34,27 @@
   /* Brand gradient for type: blue to violet to aqua, slowly moving. */
   .text-gradient {
     background: linear-gradient(100deg, #2f5bff 0%, #7c3aed 45%, #06b6d4 90%, #2f5bff 130%);
-    background-size: 200% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: shimmer 8s linear infinite;
   }
   .bg-brand {
     background-image: linear-gradient(120deg, #2f5bff 0%, #6d3df5 55%, #a855f7 100%);
   }
+  /* Frosted look without backdrop-filter: blurring what sits behind a moving card is the
+     single most expensive effect on a page, so cards use an almost-opaque fill instead. */
   .glass {
-    @apply bg-white/70 ring-1 ring-inset ring-white/80;
-    backdrop-filter: blur(14px) saturate(1.4);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    @apply bg-white/[0.92] ring-1 ring-inset ring-white;
+  }
+  .glass-bar {
+    @apply bg-white/80 ring-1 ring-inset ring-white/80;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  /* Soft colour glow made with a radial mask instead of filter: blur(), which is costly to paint. */
+  .soft-blob {
+    -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.45) 50%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.45) 50%, transparent 100%);
   }
   .dot-grid {
     background-image: radial-gradient(rgba(47, 91, 255, 0.16) 1px, transparent 1px);
@@ -115,11 +123,10 @@
   0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
   100% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
 }
-@keyframes roles {
-  0%, 26% { transform: translateY(0); }
-  33%, 59% { transform: translateY(-25%); }
-  66%, 92% { transform: translateY(-50%); }
-  100% { transform: translateY(-75%); }
+@keyframes role-cycle {
+  0% { opacity: 0; transform: translateY(55%); }
+  4%, 29% { opacity: 1; transform: translateY(0); }
+  33%, 100% { opacity: 0; transform: translateY(-55%); }
 }
 @keyframes sweep {
   from { transform: translateX(-120%) skewX(-20deg); }
@@ -131,7 +138,8 @@
 .animate-float { animation: float 6s ease-in-out infinite; }
 .animate-drift { animation: drift 18s ease-in-out infinite; }
 .animate-pulse-ring { animation: pulse-ring 1.8s ease-out infinite; }
-.animate-roles { animation: roles 9s cubic-bezier(0.7, 0, 0.3, 1) infinite; }
+.role-stack { display: inline-grid; }
+.role-stack > * { grid-area: 1 / 1; opacity: 0; animation: role-cycle 9s cubic-bezier(0.22, 1, 0.36, 1) infinite both; animation-delay: calc(var(--i) * 3s); }
 
 .marquee-track {
   animation: marquee var(--dur, 40s) linear infinite;
@@ -149,6 +157,7 @@
   position: absolute;
   inset: 0;
   animation: spin-slow var(--dur, 40s) linear infinite;
+  will-change: transform;
 }
 .orbit > .orbit-item {
   position: absolute;
@@ -182,6 +191,16 @@
     transition-duration: 0.001ms !important;
   }
   .js [data-reveal] { opacity: 1; transform: none; }
+  /* The job titles still change for people who reduce motion, as a plain fade with no movement. */
+  .role-stack > * {
+    animation: role-fade 9s linear infinite both !important;
+    animation-delay: calc(var(--i) * 3s) !important;
+  }
+}
+@keyframes role-fade {
+  0% { opacity: 0; }
+  3%, 30% { opacity: 1; }
+  33%, 100% { opacity: 0; }
 }
 
 /* Hero portrait: the top half shows freely (his head rises above the ring), the bottom half is clipped to the disc. */

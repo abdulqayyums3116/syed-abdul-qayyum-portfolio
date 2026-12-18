@@ -36,12 +36,12 @@ export function personJsonLd() {
     '@type': 'Person',
     name: site.name,
     url: site.url,
-    image: `${site.url}/images/headshot.jpg`,
+    image: `${site.url}/images/avatar.jpg`,
     jobTitle: site.role,
     worksFor: { '@type': 'Organization', name: site.company },
     address: { '@type': 'PostalAddress', addressLocality: 'Lahore', addressCountry: 'PK' },
     email: `mailto:${site.email}`,
-    sameAs: [site.social.linkedin, site.social.github],
-    knowsAbout: ['Full stack development', 'AI automation', 'Next.js', 'React', 'Django', 'FastAPI', 'n8n', 'Make.com', 'UI/UX design'],
+    sameAs: [site.social.linkedin, site.social.github, site.social.facebook, site.social.instagram],
+    knowsAbout: ['Full stack development', 'AI automation', 'Next.js', 'React', 'Django', 'FastAPI', 'n8n', 'Make.com', 'UI/UX design', 'Business process automation', 'SEO', 'AEO', 'GEO', 'Digital marketing'],
   };
 }

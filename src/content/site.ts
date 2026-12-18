@@ -9,7 +9,7 @@ export const site = {
   role: 'Full Stack Developer & AI Automation Engineer',
   headline: 'Team Lead · Full Stack Developer · AI Automation Engineer',
   description:
-    'Syed Abdul Qayyum is a team lead, full stack developer and AI automation engineer in Lahore. He builds Next.js and Django products and n8n and Make.com automations that run real businesses.',
+    'Syed Abdul Qayyum is a full stack developer and AI automation engineer in Lahore. He builds web apps, automates business systems with n8n and Make.com, and drives growth with SEO, AEO and GEO.',
   location: 'Lahore, Pakistan',
   email: 'aq653837@gmail.com',
   phone: '+92 337 0466782',
@@ -19,9 +19,8 @@ export const site = {
   company: 'CodeSquad.ai',
   social: {
     linkedin: 'https://www.linkedin.com/in/syed-abdul-qayyum',
-    // NOTE: the resume lists github.com/qayyums3116, while this repository lives under
-    // abdulqayyums3116. Keep whichever account you want recruiters to see.
-    github: 'https://github.com/abdulqayyums3116',
+    // Same account as the resume and the previous site.
+    github: 'https://github.com/qayyums3116',
     facebook: 'https://www.facebook.com/profile.php?id=100084147759219',
     instagram: 'https://www.instagram.com/abdul_qayyum_3116',
   },

@@ -1,8 +1,5 @@
-'use client';
-
 import Image from 'next/image';
-import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import { Bot, Code2, Users } from 'lucide-react';
+import { Bot, Code2, TrendingUp } from 'lucide-react';
 import { site } from '@/content/site';
 import portrait from '../../../public/images/portrait.webp';
 
@@ -18,37 +15,18 @@ const orbitLogos = [
 
 /**
  * The hero's signature moment: Abdul's cut-out portrait standing in a rotating gradient ring,
- * tech badges orbiting behind him, glass cards floating in front. Tilts slightly with the pointer.
+ * tech badges orbiting behind him and three cards in front.
+ * Every moving part is a transform on its own layer, so it stays smooth on ordinary laptops.
  */
 export function PortraitStage({ projectCount }: { projectCount: number }) {
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 90, damping: 18 });
-  const sy = useSpring(my, { stiffness: 90, damping: 18 });
-  const rotateY = useTransform(sx, [-0.5, 0.5], [-9, 9]);
-  const rotateX = useTransform(sy, [-0.5, 0.5], [7, -7]);
-  const nearX = useTransform(sx, [-0.5, 0.5], [-18, 18]);
-  const nearY = useTransform(sy, [-0.5, 0.5], [-14, 14]);
-
   return (
-    <div
-      className="relative mx-auto w-full max-w-[min(88vw,540px)] [perspective:1200px]"
-      onPointerMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        mx.set((e.clientX - r.left) / r.width - 0.5);
-        my.set((e.clientY - r.top) / r.height - 0.5);
-      }}
-      onPointerLeave={() => {
-        mx.set(0);
-        my.set(0);
-      }}
-    >
-      <motion.div style={{ rotateX, rotateY }} className="relative aspect-square [container-type:inline-size] [transform-style:preserve-3d]">
-        {/* Soft colour glow behind everything */}
-        <div aria-hidden className="absolute inset-[4%] rounded-full bg-[conic-gradient(from_90deg,#2f5bff,#a855f7,#06b6d4,#2f5bff)] opacity-40 blur-3xl animate-spin-slow" />
+    <div className="relative mx-auto w-full max-w-[min(88vw,540px)]">
+      <div className="relative aspect-square [container-type:inline-size]">
+        {/* Soft colour glow behind everything (static) */}
+        <div aria-hidden className="soft-blob absolute inset-[2%] rounded-full bg-[conic-gradient(from_90deg,#2f5bff,#a855f7,#06b6d4,#2f5bff)] opacity-35" />
 
         {/* Dashed outer orbit line */}
-        <div aria-hidden className="absolute inset-[1%] rounded-full border-2 border-dashed border-cobalt/20 animate-spin-rev" />
+        <div aria-hidden className="absolute inset-[1%] rounded-full border-2 border-dashed border-cobalt/20" />
 
         {/* Orbiting tech badges (behind the portrait) */}
         <div aria-hidden className="orbit" style={{ '--dur': '46s' } as React.CSSProperties}>
@@ -67,15 +45,11 @@ export function PortraitStage({ projectCount }: { projectCount: number }) {
         </div>
 
         {/* Gradient ring + disc */}
-        <div aria-hidden className="absolute inset-[9%] rounded-full bg-[conic-gradient(from_0deg,#2f5bff,#a855f7,#06b6d4,#10b981,#2f5bff)] p-[0.9cqw] animate-spin-slow">
-          <div className="h-full w-full rounded-full bg-[radial-gradient(circle_at_30%_25%,#ffffff_0%,#eef2ff_45%,#e4dcff_100%)]" />
-        </div>
+        <div aria-hidden className="absolute inset-[9%] rounded-full bg-[conic-gradient(from_0deg,#2f5bff,#a855f7,#06b6d4,#10b981,#2f5bff)] animate-spin-slow [will-change:transform]" />
+        <div aria-hidden className="absolute inset-[calc(9%+0.9cqw)] rounded-full bg-[radial-gradient(circle_at_30%_25%,#ffffff_0%,#eef2ff_45%,#e4dcff_100%)]" />
 
         {/* Portrait: head rises above the ring, shoulders stay inside it */}
-        <div
-          className="portrait-mask absolute inset-0"
-          style={{ transform: 'translateZ(40px)' }}
-        >
+        <div className="portrait-mask absolute inset-0">
           <Image
             src={portrait}
             alt={`Portrait of ${site.name}`}
@@ -86,7 +60,7 @@ export function PortraitStage({ projectCount }: { projectCount: number }) {
         </div>
 
         {/* Floating glass cards in front */}
-        <motion.div style={{ x: nearX, y: nearY, translateZ: 90 }} className="pointer-events-none absolute inset-0">
+        <div className="pointer-events-none absolute inset-0">
           <div className="glass animate-float absolute left-0 top-[16%] sm:left-[-4%] flex items-center gap-2.5 rounded-2xl px-3 py-2.5 shadow-lift sm:px-4 sm:py-3">
             <span className="grid h-8 w-8 place-items-center rounded-xl bg-signal text-white sm:h-9 sm:w-9">
               <Bot className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />
@@ -112,15 +86,15 @@ export function PortraitStage({ projectCount }: { projectCount: number }) {
 
           <div className="glass animate-float absolute bottom-[3%] left-[4%] flex items-center gap-2.5 rounded-2xl px-3 py-2.5 shadow-lift [animation-delay:-4s] sm:px-4 sm:py-3">
             <span className="grid h-8 w-8 place-items-center rounded-xl bg-sun text-white sm:h-9 sm:w-9">
-              <Users className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />
+              <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />
             </span>
             <span className="leading-tight">
-              <span className="block text-[0.78rem] font-semibold text-ink sm:text-sm">Team lead</span>
-              <span className="block text-[0.7rem] text-slate sm:text-xs">{site.company}</span>
+              <span className="block text-[0.78rem] font-semibold text-ink sm:text-sm">SEO, AEO and GEO</span>
+              <span className="block text-[0.7rem] text-slate sm:text-xs">growth built in</span>
             </span>
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </div>
   );
 }

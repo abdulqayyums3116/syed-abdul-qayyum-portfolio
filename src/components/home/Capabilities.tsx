@@ -37,7 +37,7 @@ export function Capabilities() {
         {capabilities.map(({ icon: Icon, grad, glow, title, body, tools }, i) => (
           <Reveal key={title} delay={i * 110}>
             <div className={`group card relative flex h-full flex-col overflow-hidden p-8 transition-all duration-500 hover:-translate-y-2 ${glow}`}>
-              <div aria-hidden className={`absolute -right-20 -top-20 h-48 w-48 rounded-full bg-gradient-to-br ${grad} opacity-10 blur-2xl transition-opacity duration-500 group-hover:opacity-30`} />
+              <div aria-hidden className={`absolute -right-20 -top-20 h-48 w-48 rounded-full bg-gradient-to-br ${grad} opacity-10 soft-blob transition-opacity duration-500 group-hover:opacity-30`} />
               <span className={`relative grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br ${grad} text-white shadow-soft transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110`}>
                 <Icon className="h-7 w-7" aria-hidden />
               </span>

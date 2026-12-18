@@ -1,16 +1,15 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { site } from '@/content/site';
 import { cn } from '@/lib/cn';
+import avatar from '../../../public/images/avatar.webp';
 
-/** Name mark used in the header and footer. */
+/** Name mark used in the header and footer: Abdul's photo in a gradient ring, then his name. */
 export function Wordmark({ light }: { light?: boolean }) {
   return (
     <Link href="/" className="group flex items-center gap-2.5" aria-label={`${site.name}, home`}>
-      <span
-        aria-hidden
-        className="grid h-9 w-9 place-items-center rounded-xl bg-brand font-display text-[0.8rem] font-bold tracking-tight text-white shadow-glow transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-105"
-      >
-        AQ
+      <span aria-hidden className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand p-[2px] shadow-glow transition-transform duration-500 group-hover:scale-105">
+        <Image src={avatar} alt="" width={36} height={36} className="h-full w-full rounded-full object-cover" />
       </span>
       <span className={cn('font-display text-[1.02rem] font-bold tracking-tight', light ? 'text-white' : 'text-ink')}>
         {site.shortName}

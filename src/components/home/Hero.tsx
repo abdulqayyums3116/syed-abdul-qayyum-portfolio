@@ -7,10 +7,12 @@ import { PortraitStage } from './PortraitStage';
 
 const roles = ['Full Stack Developer', 'AI Automation Engineer', 'Team Lead'];
 
+const automationCount = projects.filter((p) => p.category === 'make' || p.category === 'n8n').length;
+
 const stats = [
+  { value: 4, suffix: '+', label: 'years of experience' },
   { value: projects.length, suffix: '', label: 'projects shipped' },
-  { value: 6, suffix: '', label: 'people on my team' },
-  { value: 4, suffix: '', label: 'client projects at once' },
+  { value: automationCount, suffix: '', label: 'business automations' },
 ];
 
 function d(ms: number) {
@@ -20,11 +22,11 @@ function d(ms: number) {
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
-      {/* Background: drifting colour blobs over a faint dot grid */}
+      {/* Background: soft colour glows over a faint dot grid */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-cobalt/20 blur-[110px] animate-drift" />
-        <div className="absolute right-[-10rem] top-10 h-[30rem] w-[30rem] rounded-full bg-violet/20 blur-[110px] animate-drift [animation-delay:-6s]" />
-        <div className="absolute bottom-[-12rem] left-1/3 h-[28rem] w-[28rem] rounded-full bg-aqua/20 blur-[110px] animate-drift [animation-delay:-12s]" />
+        <div className="absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-cobalt/25 soft-blob" />
+        <div className="absolute right-[-10rem] top-10 h-[30rem] w-[30rem] rounded-full bg-violet/25 soft-blob" />
+        <div className="absolute bottom-[-12rem] left-1/3 h-[28rem] w-[28rem] rounded-full bg-aqua/25 soft-blob" />
         <div className="dot-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
       </div>
 
@@ -53,20 +55,19 @@ export function Hero() {
 
           <p className="rise mt-5 font-display text-xl font-semibold text-ink sm:text-2xl" style={d(380)}>
             <span className="sr-only">{roles.join(', ')}</span>
-            <span aria-hidden className="inline-flex h-[1.4em] overflow-hidden align-bottom">
-              <span className="animate-roles flex flex-col">
-                {[...roles, roles[0]].map((r, i) => (
-                  <span key={i} className="flex h-[1.4em] items-center text-cobalt">
-                    {r}
-                  </span>
-                ))}
-              </span>
+            <span aria-hidden className="role-stack text-cobalt">
+              {roles.map((r, i) => (
+                <span key={r} style={{ '--i': i } as React.CSSProperties}>
+                  {r}
+                </span>
+              ))}
             </span>
           </p>
 
           <p className="rise mx-auto mt-5 max-w-[52ch] text-lg text-slate lg:mx-0" style={d(480)}>
-            I lead a team of six at {site.company} and build Next.js and Django products, plus n8n and Make.com automations
-            that run law firms, clinics, colleges and online stores every day.
+            I build web apps and AI automations that take repetitive work off people and help businesses grow: full stack
+            products in Next.js and Django, n8n and Make.com systems that run on their own, and SEO, AEO and GEO that bring
+            customers in.
           </p>
 
           <div className="rise mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center lg:justify-start" style={d(580)}>
@@ -80,7 +81,7 @@ export function Hero() {
           </div>
 
           <div className="rise mt-10 flex flex-col items-center gap-6 sm:flex-row sm:justify-center lg:justify-start" style={d(680)}>
-            <dl className="grid w-full max-w-md grid-cols-3 divide-x divide-line rounded-2xl bg-paper/80 py-4 shadow-soft ring-1 ring-line backdrop-blur">
+            <dl className="grid w-full max-w-md grid-cols-3 divide-x divide-line rounded-2xl bg-paper/80 py-4 shadow-soft ring-1 ring-line">
               {stats.map((s) => (
                 <div key={s.label} className="px-3 text-center">
                   <dt className="sr-only">{s.label}</dt>

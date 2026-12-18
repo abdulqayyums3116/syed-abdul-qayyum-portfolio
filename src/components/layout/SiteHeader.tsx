@@ -44,7 +44,7 @@ export function SiteHeader() {
         )}
       >
         {/* Glass lives on its own layer: backdrop-filter on the bar itself would trap the fixed mobile menu inside it. */}
-        <div aria-hidden className="glass absolute inset-0 -z-10 rounded-full ring-line/70" />
+        <div aria-hidden className="glass-bar absolute inset-0 -z-10 rounded-full" />
         <Wordmark />
 
         <nav aria-label="Main" className="hidden md:block">
