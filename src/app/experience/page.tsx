@@ -1,0 +1,46 @@
+import { Download } from 'lucide-react';
+import { education, roles } from '@/content/experience';
+import { site } from '@/content/site';
+import { pageMetadata } from '@/lib/seo';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { ContactBand } from '@/components/layout/ContactBand';
+import { Section, SectionHeader } from '@/components/ui/Section';
+import { buttonClasses } from '@/components/ui/ButtonLink';
+import { Timeline } from '@/components/experience/Timeline';
+import { EducationList } from '@/components/experience/EducationList';
+
+export const metadata = pageMetadata({
+  title: 'Experience',
+  path: '/experience',
+  description: 'Career history of Syed Abdul Qayyum: team lead at CodeSquad.ai, LLM Java developer at Turing, AI automation instructor, and BSc in Information Engineering Technology.',
+});
+
+export default function ExperiencePage() {
+  return (
+    <>
+      <PageHeader
+        title="Experience"
+        intro="Full-time at CodeSquad.ai since April 2024, now leading a team of 6, with contract work for Turing and a teaching role along the way."
+      >
+        <a href={site.resume} target="_blank" rel="noopener" className={buttonClasses('secondary', 'mt-8')}>
+          Download the full resume
+          <Download className="h-4 w-4" aria-hidden />
+        </a>
+      </PageHeader>
+
+      <Section labelledBy="roles">
+        <h2 id="roles" className="sr-only">
+          Roles
+        </h2>
+        <Timeline roles={roles} />
+      </Section>
+
+      <Section tone="mist" labelledBy="education">
+        <SectionHeader id="education" title="Education" />
+        <EducationList items={education} />
+      </Section>
+
+      <ContactBand />
+    </>
+  );
+}

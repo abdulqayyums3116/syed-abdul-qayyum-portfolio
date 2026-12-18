@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper font-sans text-[1.0625rem] leading-[1.65] text-ink antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-cobalt text-white;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-cobalt ring-offset-2 ring-offset-paper;
+  }
+}
+
+@layer components {
+  .link-underline {
+    @apply underline decoration-line decoration-2 underline-offset-[5px] transition-colors hover:decoration-cobalt;
+  }
+}
+
+/* ---------- Hero workflow: the one orchestrated motion moment on the site ---------- */
+.flow-node {
+  animation: lit 1.4s ease-out both;
+}
+.flow-wire::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #0e9f6e;
+  transform-origin: top;
+  transform: scaleY(0);
+  animation: wire 0.5s ease-out forwards;
+  animation-delay: inherit;
+}
+.flow-check {
+  opacity: 0;
+  transform: scale(0.6);
+  animation: pop 0.35s ease-out forwards;
+}
+@keyframes lit {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(14, 159, 110, 0); }
+  50% { box-shadow: 0 0 0 6px rgba(14, 159, 110, 0.14); }
+}
+@keyframes wire {
+  to { transform: scaleY(1); }
+}
+@keyframes pop {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
