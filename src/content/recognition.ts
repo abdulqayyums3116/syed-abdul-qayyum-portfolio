@@ -4,8 +4,8 @@ import type { Recognition } from '@/types/content';
  * Shown as "Recognition & activities", not "Certifications": most of these are
  * participation or appreciation certificates, and labelling them honestly reads better to recruiters.
  *
- * The IEEE appreciation image (public/certificates/ieee-appreciation.jpg) is left out on purpose:
- * its printed text is garbled and unreadable. Add it back with a clean scan of the original.
+ * The IEEE certificate's printed text is blurred in the only copy, so its date is left blank.
+ * Swap in a clean scan of the original when there is one.
  */
 export const recognition: Recognition[] = [
   {
@@ -35,5 +35,12 @@ export const recognition: Recognition[] = [
     date: 'April 2025',
     kind: 'Participation',
     image: '/certificates/namal-tech-expo.jpg',
+  },
+  {
+    title: 'Certificate of Appreciation, IEEE Ideation Competition',
+    issuer: 'Superior University & IEEE Superior Chapter',
+    date: '',
+    kind: 'Appreciation',
+    image: '/certificates/ieee-appreciation.jpg',
   },
 ];

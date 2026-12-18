@@ -7,7 +7,36 @@ import { ContactBand } from '@/components/layout/ContactBand';
 import { Section, SectionHeader } from '@/components/ui/Section';
 import { SkillGroups } from '@/components/about/SkillGroups';
 import { RecognitionGallery } from '@/components/about/RecognitionGallery';
+import { Code2, TrendingUp, Users, Workflow } from 'lucide-react';
+import { projects } from '@/content/projects';
 import office from '../../../public/images/office.jpg';
+
+const pillars = [
+  {
+    icon: Workflow,
+    title: 'Automate',
+    grad: 'from-violet to-fuchsia-500',
+    text: 'Lead follow-up, bookings, CRMs, invoicing, recruitment, reporting and publishing, built in n8n and Make.com with AI where it saves real time.',
+  },
+  {
+    icon: Code2,
+    title: 'Build',
+    grad: 'from-cobalt to-aqua',
+    text: 'Web apps in React, Next.js, TypeScript and Java, with Django, FastAPI and PostgreSQL behind them, designed first in Figma.',
+  },
+  {
+    icon: TrendingUp,
+    title: 'Grow',
+    grad: 'from-sun to-orange-500',
+    text: 'SEO, AEO and GEO, blog and social content, Google Ads and Analytics, joined up through a CRM so reporting runs itself.',
+  },
+  {
+    icon: Users,
+    title: 'Lead',
+    grad: 'from-ink-soft to-cobalt',
+    text: 'Client projects run from first call to launch. I taught a two-month AI automation course and hold a BSc (GPA 3.42).',
+  },
+];
 
 export const metadata = pageMetadata({
   title: 'About',
@@ -33,30 +62,27 @@ export default function AboutPage() {
             <h1 id="about-title" className="rise text-display-xl font-bold" style={{ '--d': '80ms' } as React.CSSProperties}>
               Hi, I&apos;m <span className="text-gradient">Syed Abdul Qayyum</span>
             </h1>
-            <div className="rise mt-8 max-w-prose space-y-5 text-[1.08rem] text-ink-soft" style={{ '--d': '160ms' } as React.CSSProperties}>
-              <p className="text-xl font-medium text-ink">
-                I&apos;m {site.name}, a full stack developer and AI automation engineer from Lahore with 4+ years of experience. I
-                help businesses grow by building the software they run on and automating the work that slows them down.
-              </p>
-              <p>
-                I can automate almost any business system end to end: lead capture and follow-up, bookings, CRMs, invoicing,
-                recruitment, reporting, content publishing and data entry. I build these workflows in n8n and Make.com, connect
-                them to the tools a company already uses and add AI where it saves real time. Teams spend less effort on
-                repetitive tasks, and fewer things fall through the cracks.
-              </p>
-              <p>
-                On the build side, I develop scalable web applications with React, Next.js, TypeScript and Java, with back ends in
-                Django, FastAPI and PostgreSQL. I design the interfaces in Figma and Adobe XD before I code them.
-              </p>
-              <p>
-                I also drive digital growth: SEO, AEO and GEO, blog and social content, Google Ads and Google Analytics, connected
-                through a CRM so marketing, follow-up and reporting run in one place.
-              </p>
-              <p>
-                I lead teams and run client projects from first call to launch, I&apos;ve taught a two-month AI automation course,
-                and I have a BSc in Information Engineering Technology from Superior University (GPA 3.42).
-              </p>
-            </div>
+            <p className="rise mt-7 max-w-prose text-xl font-medium text-ink" style={{ '--d': '160ms' } as React.CSSProperties}>
+              A full stack developer and AI automation engineer from Lahore with 4+ years of experience. I help businesses grow by
+              building the software they run on and automating the work that slows them down.
+            </p>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {pillars.map(({ icon: Icon, title, text, grad }, i) => (
+                <li
+                  key={title}
+                  className="rise group flex gap-4 rounded-3xl bg-paper/90 p-5 shadow-soft ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+                  style={{ '--d': `${220 + i * 70}ms` } as React.CSSProperties}
+                >
+                  <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-soft transition-transform duration-300 group-hover:-rotate-6 ${grad}`}>
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <span>
+                    <span className="block font-display text-lg font-bold">{title}</span>
+                    <span className="mt-1 block text-[0.93rem] leading-relaxed text-slate">{text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="rise relative mx-auto w-full max-w-sm" style={{ '--d': '200ms' } as React.CSSProperties}>
           <div aria-hidden className="absolute -inset-2 rotate-[3deg] sm:-inset-4 sm:rotate-[4deg] rounded-[2.5rem] bg-brand" />
@@ -71,17 +97,25 @@ export default function AboutPage() {
               className="object-cover"
             />
           </div>
+          <div className="glass animate-float absolute -left-4 top-10 rounded-2xl px-4 py-3 shadow-lift sm:-left-10">
+            <p className="font-display text-2xl font-bold tabular-nums text-ink">{projects.length}</p>
+            <p className="text-xs font-semibold text-slate">projects shipped</p>
+          </div>
+          <div className="glass animate-float absolute -right-3 bottom-12 rounded-2xl px-4 py-3 shadow-lift [animation-delay:-3s] sm:-right-8">
+            <p className="font-display text-2xl font-bold text-ink">4+ years</p>
+            <p className="text-xs font-semibold text-slate">building and leading</p>
+          </div>
           </div>
         </div>
       </section>
 
       <Section tone="mist" labelledBy="skills">
-        <SectionHeader id="skills" kicker="Skills" title="Skills and tools" intro="What I use day to day, grouped the way my resume groups them." />
+        <SectionHeader id="skills" kicker="Skills" title="Skills and tools" intro="The tools I use day to day, grouped the way my resume groups them." />
         <SkillGroups groups={skillGroups} />
       </Section>
 
       <Section labelledBy="recognition">
-        <SectionHeader id="recognition" kicker="Recognition" title="Certificates and activities" intro="Select a certificate to see it full size." />
+        <SectionHeader id="recognition" kicker="Recognition" title="Certificates and activities" intro="One at a time, every 6 seconds. Select the certificate to see it full size." />
         <RecognitionGallery items={recognition} />
       </Section>
 

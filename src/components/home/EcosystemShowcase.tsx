@@ -122,7 +122,7 @@ export function EcosystemShowcase({ items }: { items: ShowcaseItem[] }) {
 
       {/* Showcase: one service at a time */}
       <div>
-        <div role="tablist" aria-label="Services" className="grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-3">
+        <div role="tablist" aria-label="Services" className="grid grid-cols-3 gap-2 sm:grid-cols-6 lg:hidden">
           {items.map((s, i) => {
             const Icon = serviceLook[s.id].icon;
             return (

@@ -83,15 +83,52 @@ export default async function ProjectPage({ params }: Params) {
             <ProjectMediaPlayer media={lead} priority />
           </div>
 
+          {project.outcomes && (
+            <section aria-labelledby="results" className="pt-14 lg:pt-16">
+              <Reveal>
+                <h2 id="results" className="flex items-center gap-2 text-display-md font-bold">
+                  <Trophy className="h-7 w-7 text-sun" aria-hidden />
+                  Results
+                </h2>
+              </Reveal>
+              <ul className={`mt-6 grid gap-4 ${project.outcomes.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+                {project.outcomes.map((o, i) => {
+                  const m = o.match(/^(\d+)[\s-]*(.*)$/);
+                  return (
+                    <Reveal as="li" key={o} delay={i * 90} className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-signal-wash via-paper to-cobalt-wash p-6 shadow-soft ring-1 ring-line">
+                      <span aria-hidden className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-signal/15 soft-blob" />
+                      {m ? (
+                        <>
+                          <p className="relative font-display text-5xl font-bold tabular-nums tracking-tight text-ink">
+                            <span className="sr-only">{m[1]}</span>
+                            <span aria-hidden className="count-up" style={{ '--n': m[1] } as React.CSSProperties} />
+                          </p>
+                          <p className="relative mt-2 font-medium text-ink-soft">{m[2].charAt(0).toUpperCase() + m[2].slice(1)}</p>
+                        </>
+                      ) : (
+                        <>
+                          <CheckCircle2 className="relative h-10 w-10 text-signal" aria-hidden />
+                          <p className="relative mt-3 font-display text-lg font-bold leading-snug text-ink">{o}</p>
+                        </>
+                      )}
+                    </Reveal>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+
           <div className="grid gap-12 py-16 lg:grid-cols-[1fr_22rem] lg:gap-14 lg:py-20">
             <div className="min-w-0">
               <Reveal>
                 <h2 className="text-display-md font-bold">What I built</h2>
               </Reveal>
-              <ul className="mt-8 grid gap-4">
+              <ul className="mt-8 grid gap-4 xl:grid-cols-2">
                 {project.contributions.map((c, i) => (
-                  <Reveal as="li" key={c} delay={i * 70} className="card flex gap-4 p-5">
-                    <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-signal" aria-hidden />
+                  <Reveal as="li" key={c} delay={i * 70} className="card group flex gap-4 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-signal-wash text-signal transition-colors group-hover:bg-signal group-hover:text-white">
+                      <CheckCircle2 className="h-5 w-5" aria-hidden />
+                    </span>
                     <span className="text-ink-soft">{c}</span>
                   </Reveal>
                 ))}
@@ -149,22 +186,6 @@ export default async function ProjectPage({ params }: Params) {
                   ))}
                 </ul>
               </Reveal>
-              {project.outcomes && (
-                <Reveal className="card bg-gradient-to-br from-signal-wash to-paper p-6" delay={240}>
-                  <h2 className="flex items-center gap-2 font-display text-lg font-bold">
-                    <Trophy className="h-5 w-5 text-sun" aria-hidden />
-                    Results
-                  </h2>
-                  <ul className="mt-3 space-y-2">
-                    {project.outcomes.map((o) => (
-                      <li key={o} className="flex gap-2.5 text-[0.95rem] text-ink-soft">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-signal" aria-hidden />
-                        {o}
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              )}
             </aside>
           </div>
 

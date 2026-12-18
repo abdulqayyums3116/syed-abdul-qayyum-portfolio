@@ -246,7 +246,7 @@
 .eco-panel:not([data-on]) { visibility: hidden; opacity: 0; transform: translateY(10px); }
 @keyframes eco-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .eco-progress { transform: scaleX(0); }
-.eco-panel[data-on] .eco-progress { animation: eco-progress 4s linear forwards; }
+.eco-panel[data-on] .eco-progress { animation: eco-progress 6s linear forwards; }
 [data-eco]:hover .eco-progress, [data-eco]:has(:focus-visible) .eco-progress,
 html.js [data-reveal]:not(.is-in) .eco-progress { animation-play-state: paused; }
 /* Inside the showcase, a card's animations restart each time it becomes active. */
@@ -256,7 +256,7 @@ html.js .eco-panel:not([data-on]) .svc-track, html.js .eco-panel:not([data-on]) 
 html.js .eco-panel:not([data-on]) .svc-bar { transform: scaleX(0); transition: none; }
 html.js .eco-panel:not([data-on]) .svc-col { transform: scaleY(0); transition: none; }
 html.js .eco-panel:not([data-on]) .svc-chip { opacity: 0; transform: translateY(6px) scale(0.96); transition: none; }
-.eco-panel .svc-s1, .eco-panel .svc-s2, .eco-panel .svc-s3, .eco-panel .svc-track, .eco-panel .svc-day { animation-duration: 4s; }
+.eco-panel .svc-s1, .eco-panel .svc-s2, .eco-panel .svc-s3, .eco-panel .svc-track, .eco-panel .svc-day { animation-duration: 6s; }
 @media (prefers-reduced-motion: reduce) {
   .eco-flow, .eco-ring, .eco-halo, .eco-think i { animation: none !important; }
   .eco-packet { display: none; }
@@ -320,3 +320,52 @@ html.js [data-reveal]:not(.is-in) .svc-chip { opacity: 0; transform: translateY(
   .cap-packet, .cap-node, .cap-layer, .cap-wipe, .cap-scan { animation: none !important; }
   .cap-packet, .cap-scan { display: none; }
 }
+
+/* ---- Inner pages ---- */
+.map-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(circle at 80% 20%, #000, transparent 75%);
+  mask-image: radial-gradient(circle at 80% 20%, #000, transparent 75%);
+}
+/* Bars that grow from the left once their Reveal is in view (career chart, project mix). */
+html.js .grow-x { transform: scaleX(0); transform-origin: left; transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--sd, 0ms); }
+html.js .is-in .grow-x { transform: none; }
+/* GPA ring: pathLength is 100, so --pct is the share of the circle to draw. */
+html.js .ring-arc { stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s; }
+html.js .is-in .ring-arc { stroke-dashoffset: calc(100 - var(--pct)); }
+/* Steps along a track light up one after another. */
+html.js .step-dot { background: #fff; transition: background-color 0.4s ease var(--sd, 0ms), box-shadow 0.4s ease var(--sd, 0ms); }
+html.js .is-in .step-dot { background: var(--c, #2f5bff); box-shadow: 0 0 0 4px rgba(47, 91, 255, 0.14); }
+/* Tool logos bob gently, each a little after the last. */
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.tool-bob { animation: bob 3.4s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.45s); }
+/* Certificates: a light sweep across the framed print, and a gentle float. */
+.cert-stage { position: relative; }
+.cert-stage::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  background-size: 250% 100%; background-position: 120% 0; animation: cert-shine 6s ease-in-out infinite;
+}
+@keyframes cert-shine { 0%, 55% { background-position: 120% 0; } 85%, 100% { background-position: -40% 0; } }
+.cert-thumb[data-on] { background: #0b1126; color: #fff; box-shadow: 0 14px 30px -14px rgba(11, 17, 38, 0.6); }
+.cert-thumb[data-on] .cert-thumb-sub { color: rgba(255, 255, 255, 0.7); }
+.cert-thumb[data-on] .cert-thumb-img { box-shadow: 0 0 0 2px #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .tool-bob, .cert-stage::after { animation: none !important; }
+  .grow-x, .ring-arc, .step-dot { transition: none !important; }
+}
+/* Footer signature: the name in outline with a slow colour sweep through it. */
+.footer-sign {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
+  background: linear-gradient(100deg, transparent 30%, rgba(124, 58, 237, 0.55) 45%, rgba(6, 182, 212, 0.55) 55%, transparent 70%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: sign-sweep 9s ease-in-out infinite;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+@keyframes sign-sweep { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .footer-sign { animation: none; } }

@@ -8,6 +8,7 @@ import { Section, SectionHeader } from '@/components/ui/Section';
 import { buttonClasses } from '@/components/ui/ButtonLink';
 import { Timeline } from '@/components/experience/Timeline';
 import { EducationList } from '@/components/experience/EducationList';
+import { CareerChart } from '@/components/experience/CareerChart';
 
 export const metadata = pageMetadata({
   title: 'Experience',
@@ -33,15 +34,17 @@ export default function ExperiencePage() {
         </a>
       </PageHeader>
 
+      <div className="container -mt-2 pb-4">
+        <CareerChart roles={roles} />
+      </div>
+
       <Section labelledBy="roles">
-        <h2 id="roles" className="sr-only">
-          Roles
-        </h2>
+        <SectionHeader id="roles" kicker="Roles" title="What I did in each role" />
         <Timeline roles={roles} />
       </Section>
 
       <Section tone="mist" labelledBy="education">
-        <SectionHeader id="education" kicker="Education" title="Where I studied" />
+        <SectionHeader id="education" kicker="Education" title="Where I studied, and what I teach" />
         <EducationList items={education} />
       </Section>
 

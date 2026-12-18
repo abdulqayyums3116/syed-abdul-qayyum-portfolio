@@ -27,7 +27,25 @@ export default function ProjectsPage() {
         }
         intro="Full stack apps, Make.com and n8n automation, and UI/UX design. Videos play as you scroll. Open any project for what I built, the stack and a walkthrough."
       >
-        <nav aria-label="Project groups" className="mt-10">
+        <Reveal className="mt-10 max-w-3xl">
+          <p className="text-sm font-semibold text-slate">Project mix</p>
+          <div aria-hidden className="mt-2 flex h-12 gap-1 overflow-hidden rounded-2xl bg-mist p-1">
+            {categoryOrder.map((category, i) => {
+              const { grad } = categoryStyle[category];
+              const count = getProjectsByCategory(category).length;
+              return (
+                <span
+                  key={category}
+                  className={cn('grow-x flex min-w-0 items-center justify-center rounded-xl bg-gradient-to-r text-sm font-bold text-white', grad)}
+                  style={{ flex: count, '--sd': `${200 + i * 160}ms` } as React.CSSProperties}
+                >
+                  {count}
+                </span>
+              );
+            })}
+          </div>
+        </Reveal>
+        <nav aria-label="Project groups" className="mt-5">
           <ul className="flex flex-wrap gap-2.5">
             {categoryOrder.map((category) => {
               const { icon: Icon, dot } = categoryStyle[category];
