@@ -216,6 +216,54 @@
   -webkit-mask-repeat: no-repeat;
 }
 
+/* ---- Service ecosystem (home) ---- */
+@keyframes eco-dash { to { stroke-dashoffset: -7; } }
+.eco-flow { animation: eco-dash 1.6s linear infinite; }
+/* The active service (data-on) lights its link, node and tab; the others stay quiet. */
+.eco-link .eco-line { opacity: 0.18; transition: opacity 0.4s; }
+.eco-link[data-on] .eco-line { opacity: 1; }
+.eco-packet { opacity: 0; transition: opacity 0.3s; }
+.eco-link[data-on] .eco-packet { opacity: 1; }
+.eco-node { cursor: pointer; }
+.eco-node .eco-dot { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s; }
+.eco-node:hover .eco-dot { transform: scale(1.06); }
+.eco-node[data-on] .eco-dot { transform: scale(1.14); box-shadow: 0 0 0 5px #fff, 0 0 0 7px rgba(47, 91, 255, 0.3), 0 14px 30px -10px rgba(47, 91, 255, 0.6); }
+.eco-label { position: relative; z-index: 1; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, color 0.3s; }
+.eco-node[data-on] .eco-label { background: #0b1126; color: #fff; transform: translateY(6px); }
+.eco-tab[data-on] { background: #0b1126; color: #fff; box-shadow: none; }
+/* Agent core */
+@keyframes eco-spin { to { transform: rotate(360deg); } }
+@keyframes eco-halo { 0%, 100% { transform: scale(0.92); opacity: 0.9; } 50% { transform: scale(1.06); opacity: 0.45; } }
+@keyframes eco-think { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+.eco-ring { animation: eco-spin 22s linear infinite; }
+.eco-ring-rev { animation-duration: 9s; animation-direction: reverse; }
+.eco-halo { animation: eco-halo 3.2s ease-in-out infinite; }
+.eco-think i { animation: eco-think 1.2s ease-in-out infinite; }
+.eco-think i:nth-child(2) { animation-delay: 0.15s; }
+.eco-think i:nth-child(3) { animation-delay: 0.3s; }
+/* Showcase cards share one grid cell; only the active one shows. Its progress line moves the showcase on. */
+.eco-panel { transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s; }
+.eco-panel:not([data-on]) { visibility: hidden; opacity: 0; transform: translateY(10px); }
+@keyframes eco-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.eco-progress { transform: scaleX(0); }
+.eco-panel[data-on] .eco-progress { animation: eco-progress 4s linear forwards; }
+[data-eco]:hover .eco-progress, [data-eco]:has(:focus-visible) .eco-progress,
+html.js [data-reveal]:not(.is-in) .eco-progress { animation-play-state: paused; }
+/* Inside the showcase, a card's animations restart each time it becomes active. */
+html.js .eco-panel:not([data-on]) .count-up,
+html.js .eco-panel:not([data-on]) .svc-s1, html.js .eco-panel:not([data-on]) .svc-s2, html.js .eco-panel:not([data-on]) .svc-s3,
+html.js .eco-panel:not([data-on]) .svc-track, html.js .eco-panel:not([data-on]) .svc-day { animation: none; }
+html.js .eco-panel:not([data-on]) .svc-bar { transform: scaleX(0); transition: none; }
+html.js .eco-panel:not([data-on]) .svc-col { transform: scaleY(0); transition: none; }
+html.js .eco-panel:not([data-on]) .svc-chip { opacity: 0; transform: translateY(6px) scale(0.96); transition: none; }
+.eco-panel .svc-s1, .eco-panel .svc-s2, .eco-panel .svc-s3, .eco-panel .svc-track, .eco-panel .svc-day { animation-duration: 4s; }
+@media (prefers-reduced-motion: reduce) {
+  .eco-flow, .eco-ring, .eco-halo, .eco-think i { animation: none !important; }
+  .eco-packet { display: none; }
+  .eco-panel[data-on] .eco-progress { animation: none; transform: scaleX(1); }
+  .eco-panel { transition: none; }
+}
+
 /* ---- Services bento (home) ---- */
 /* Numbers count up once their card scrolls into view (plain numbers where @property is not supported). */
 @property --n { syntax: '<integer>'; inherits: false; initial-value: 0; }

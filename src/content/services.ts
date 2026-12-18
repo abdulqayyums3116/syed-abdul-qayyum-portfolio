@@ -3,6 +3,8 @@ export type ServiceId = 'automation' | 'web' | 'growth' | 'ai' | 'design' | 'lea
 export interface HubService {
   id: ServiceId;
   title: string;
+  /** Short name for the diagram and tabs. */
+  short: string;
   /** Project service tags that belong to this service. Empty for services not measured by projects. */
   tags: string[];
   /** The headline result, shown large on the card. Taken from a project write-up or the resume. */
@@ -21,6 +23,7 @@ export interface HubService {
 export const hubServices: HubService[] = [
   {
     id: 'automation',
+    short: 'Automation',
     title: 'Business automation',
     tags: ['Business automation', 'Lead generation', 'CRM', 'Content publishing', 'Recruitment', 'Customer communication'],
     headline: { value: '3 sec', label: 'first reply to every new lead' },
@@ -34,6 +37,7 @@ export const hubServices: HubService[] = [
   },
   {
     id: 'ai',
+    short: 'AI',
     title: 'AI and LLM integration',
     tags: ['AI integration'],
     headline: { value: 'Top 5', label: 'candidates ranked by AI from every CV' },
@@ -47,6 +51,7 @@ export const hubServices: HubService[] = [
   },
   {
     id: 'web',
+    short: 'Web apps',
     title: 'Full stack development',
     tags: ['Web development', 'Mobile app', 'Landing page', 'Dashboards', 'Website maintenance'],
     headline: { value: '7', label: 'user roles live on web and mobile' },
@@ -60,6 +65,7 @@ export const hubServices: HubService[] = [
   },
   {
     id: 'growth',
+    short: 'Growth',
     title: 'SEO, AEO, GEO and marketing',
     tags: ['SEO', 'AEO', 'GEO', 'Digital marketing', 'Advertising', 'Email marketing', 'Analytics & reporting'],
     headline: { value: '21', label: 'search-optimised articles for one clinic' },
@@ -73,6 +79,7 @@ export const hubServices: HubService[] = [
   },
   {
     id: 'design',
+    short: 'Design',
     title: 'UI/UX design',
     tags: ['UI/UX design', 'Design system', 'Prototyping', 'App design', 'Web design'],
     headline: { value: '4', label: 'products designed, fintech to therapy' },
@@ -86,6 +93,7 @@ export const hubServices: HubService[] = [
   },
   {
     id: 'leadership',
+    short: 'Delivery',
     title: 'Leadership and delivery',
     tags: [],
     headline: { value: '4+', label: 'years building and leading' },
