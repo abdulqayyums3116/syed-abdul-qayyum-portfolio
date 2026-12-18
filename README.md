@@ -50,9 +50,7 @@ npm run typecheck
 
 | Name | Needed for |
 | --- | --- |
-| `MAKE_WEBHOOK_URL` | Contact form: each message is sent here (server only, never sent to the browser) |
-
-Without it the site still works, and the form tells visitors to email instead.
+| `MAKE_WEBHOOK_URL` | Optional: a different webhook for the contact form. Without it the form uses the webhook set in `src/lib/contact/actions.ts`. |
 
 ## Contact form
 
